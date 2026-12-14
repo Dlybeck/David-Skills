@@ -141,6 +141,7 @@ Read [PHASE-BOUNDARIES.md](PHASE-BOUNDARIES.md) for the ordered tree — the fiv
 
 Off the main flow entirely.
 
+- **`/second-opinion`** — think with another AI (Gemini) that reads the project for itself. Say "ask Gemini" or "get another opinion", or the agent reaches for it where the work is thinking more than doing: an open question, a direction about to be built on, stuck or too deep in something. It is another mind, not a review gate or an approval. It needs Google's `agy` signed in and `bwrap`; without them the work carries on without it.
 - **`/status-report`** — a model- or user-invoked progress snapshot connecting current evidence to milestones and long-term project outcomes. Use for a project overview or a substantial pilot review update: the report and useful visuals appear in chat by default; saved documents and webpages are opt-in. It reports existing state without changing plans or starting monitoring.
 - **`/philosophy-review`** — start a project's `PHILOSOPHY.md` from the owner's story (never by asking for a philosophy), harden it as his choices show more, or check a direction against it. It is not a required stage or a general quality audit; a check's verdict stays in chat unless a saved artifact is requested.
 - **`/grill-me`** — a **stateless** interview: no local files or `CONTEXT.md`. Use it to sharpen

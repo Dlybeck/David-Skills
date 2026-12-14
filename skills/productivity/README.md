@@ -18,6 +18,7 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 
 - **[attention-modes](./attention-modes/SKILL.md)** — Adapt questions and handoffs to Focused or On the side attention, including brief or dictated replies.
 - **[tool-fit](./tool-fit/SKILL.md)** — Choose useful host tools for sources, visuals, previews, and artifacts without tying the workflow to one AI app.
+- **[second-opinion](./second-opinion/SKILL.md)** — Think with another AI (Gemini) that reads the project for itself, in a fenced throwaway copy.
 - **[philosophy-review](./philosophy-review/SKILL.md)** — Start, harden, and check a project's philosophy file (`PHILOSOPHY.md`), told from the owner's story.
 - **[grilling](./grilling/SKILL.md)** — Resolve material decisions through focused interview rounds, reusing settled context.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
