@@ -280,6 +280,7 @@ General workflow tools, not code-specific.
 - **[attention-modes](./skills/productivity/attention-modes/SKILL.md)** — Adapt collaboration to Focused or On the side attention, including brief or dictated replies.
 - **[tool-fit](./skills/productivity/tool-fit/SKILL.md)** — Use fitting host tools for evidence, visuals, previews, and artifacts.
 - **[philosophy-review](./skills/productivity/philosophy-review/SKILL.md)** — Start, harden, and check a project's philosophy file (`PHILOSOPHY.md`), told from the owner's story.
+- **[second-opinion](./skills/productivity/second-opinion/SKILL.md)** — Think with another AI (Gemini) that reads the project for itself, in a fenced throwaway copy: say "ask Gemini", or the agent reaches for it on an open question.
 - **[grilling](./skills/productivity/grilling/SKILL.md)** — Resolve material decisions through focused interview rounds, reusing settled context.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 - **[status-report](./skills/productivity/status-report/SKILL.md)** — Connect verified progress to long-term project goals directly in chat with useful visuals; export a document or webpage on request.
