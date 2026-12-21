@@ -3,8 +3,8 @@
 What the repository documents about how its code should be written comes first: `CODING_STANDARDS.md`,
 `CONTRIBUTING.md`, agent guidance and the like. Cite the file and the rule for each breach.
 
-The smells below (Fowler, _Refactoring_, ch.3) are a floor for a repository that documents little.
-The repository overrides them: where it endorses something a smell would flag, leave it. A smell is
+The smells below (Fowler, _Refactoring_, ch.3) are for when the owner asks for a standards
+review; in an ordinary one they would bury the findings worth fixing. The repository overrides them: where it endorses something a smell would flag, leave it. A smell is
 always a judgement call ("possible Feature Envy"), never a hard violation, and anything tooling
 already enforces is skipped.
 

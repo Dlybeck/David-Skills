@@ -21,8 +21,8 @@ another:
 Pin what is under review before anyone reads it:
 
 - **A PR or committed branch:** the repository, the PR identity when there is one, and the exact
-  base-tip and head commit SHAs. Local uncommitted work stays out of it.
-- **Work in progress:** the base SHA plus the in-scope staged, unstaged and untracked changes. Take
+  base-tip and head commit SHAs. Local uncommitted work stays out of it unless the owner includes it.
+- **Work in progress**, alone or on top of a branch's commits: the base SHA plus the in-scope staged, unstaged and untracked changes. Take
   `git diff <base>` for the net change, `git diff --cached` and `git diff` for differences that
   cancel out, and `git ls-files --others --exclude-standard` for new files, which a diff omits. A
   reviewer that can't see this working tree needs a captured patch and the new files. Don't commit
