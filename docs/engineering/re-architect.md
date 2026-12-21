@@ -47,7 +47,7 @@ The review ends with a **Top recommendation** — the one it would tackle first 
 
 ## What happens after you pick one
 
-Picking a candidate starts a [grilling](../productivity/grilling.md) session over it: constraints, what sits behind the seam, which tests survive, what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies — take the decision into [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md), then [implement](./implement.md).
+Picking a candidate starts a [grill-me](../productivity/grill-me.md) interview over it: constraints, what sits behind the seam, which tests survive, what the deepened interface should look like. The output of that session is a decision, not a diff. From there the normal flow applies — take the decision into [to-spec](./to-spec.md), then [to-tickets](./to-tickets.md), then [implement](./implement.md).
 
 ## Common questions
 
@@ -98,4 +98,4 @@ There is no good answer shipped with the skill. The recurring request is for a `
 
 ## Where it fits
 
-`re-architect` is **periodic maintenance** — run it every few days, outside any chain, to queue up work rather than to do it. Its neighbours are [codebase-design](./codebase-design.md), which owns the depth-and-seam vocabulary every candidate is written in, [grilling](../productivity/grilling.md), which walks the decision tree once you have chosen a candidate, and [domain-modeling](./domain-modeling.md), which keeps `CONTEXT.md` and the ADRs current as the decision settles. What it produces is an idea, which re-enters the main build flow at [grill-with-docs](./grill-with-docs.md) or [to-spec](./to-spec.md). For which skill fits a situation, [advise](./advise.md) is the router over the whole set.
+`re-architect` is **periodic maintenance** — run it every few days, outside any chain, to queue up work rather than to do it. Its neighbours are [codebase-design](./codebase-design.md), which owns the depth-and-seam vocabulary every candidate is written in, [grill-me](../productivity/grill-me.md), which walks the decision tree once you have chosen a candidate, and [domain-modeling](./domain-modeling.md), which keeps `CONTEXT.md` and the ADRs current as the decision settles. What it produces is an idea, which re-enters the main build flow at [grill-with-docs](./grill-with-docs.md) or [to-spec](./to-spec.md). For which skill fits a situation, [advise](./advise.md) is the router over the whole set.

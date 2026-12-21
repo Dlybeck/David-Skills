@@ -1329,7 +1329,7 @@ with tempfile.TemporaryDirectory() as directory:
         + line(type="user", timestamp="2026-11-22T10:07:00Z", message={"content":
                "<command-message>x</command-message> <command-name>/david-skills:handoff</command-name>"}, **human))
     (transcripts / "s1" / "subagents" / "agent-a.jsonl").write_text(
-        tool("Skill", "2026-11-22T10:05:30Z", skill="david-skills:independent-pr-review"))
+        tool("Skill", "2026-11-22T10:05:30Z", skill="david-skills:code-review"))
 
     made = usage(config, "setup", "--log-dir", str(root / "logs"))
     data = json.loads(config.read_text())
@@ -1346,7 +1346,7 @@ with tempfile.TemporaryDirectory() as directory:
     shown = usage(config, "report").stdout
     check("usage report gives skill order, step-ins, reviews and David's outcome",
           told.returncode == 0
-          and "implement → independent-pr-review → handoff" in shown
+          and "implement → code-review → handoff" in shown
           and "David stepped in 2 time(s)" in shown
           and "Reviews or checks: 2" in shown
           and "How it ended: redone" in shown, shown)

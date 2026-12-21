@@ -43,7 +43,7 @@ lasting product decision, unresolved requirement, or coordination need.
 ## Checking before delivery
 
 The run checks its work the way [implement](./implement.md) says, bringing in a fresh
-[independent-pr-review](./independent-pr-review.md) only when the change could really hurt
+[code-review](./code-review.md) only when the change could really hurt
 something.
 
 ## Common questions

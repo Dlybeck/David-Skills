@@ -14,7 +14,7 @@ Type `/implement`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/ag
 Use [tdd](./tdd.md) where appropriate, with agreed or delegated testing seams. Before delivering,
 the agent asks what the change could break and tests that. A small change may need only its tests;
 one that could really hurt something (shared code, data, security, a release) gets one fresh
-[independent-pr-review](./independent-pr-review.md). Fixes are checked, not re-reviewed in full.
+[code-review](./code-review.md). Fixes are checked, not re-reviewed in full.
 
 Do not use the test suite casually. During development, run the tests for what changed plus a quick
 smoke check; run a full check only when warranted (the PR to `main`, shared code, test setup or

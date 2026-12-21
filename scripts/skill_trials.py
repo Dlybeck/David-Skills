@@ -318,7 +318,7 @@ def run(trial: dict, args: argparse.Namespace, rep: int) -> dict:
                         found = found or (PLUGIN + read.group(1) if read else "")
                         if found:
                             result["loaded"].append({"skill": found, "turn": result["turn"], "after": result["tools"] - 1})
-                            if found.removeprefix(PLUGIN) in trial["want"]:
+                            if found.startswith(PLUGIN) and found.removeprefix(PLUGIN) in trial["want"]:
                                 result["hit"] = True
                 if result["hit"]:
                     result["end"] = "loaded"

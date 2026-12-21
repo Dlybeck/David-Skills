@@ -228,7 +228,7 @@ into repeatable practices for shipping better applications.
 
 ## Reference
 
-These split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/grill-me`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
+These split on one axis — who can invoke them. **User-invoked** skills are reachable only when you type them (e.g. `/autopilot`); their job is to orchestrate. **Model-invoked** skills can be invoked by you _or_ reached for automatically by the agent when the task fits; they hold the reusable discipline. A user-invoked skill may invoke model-invoked skills, but never another user-invoked one.
 
 ### Engineering
 
@@ -254,8 +254,7 @@ Skills for daily code work.
 - **[tdd](./skills/engineering/tdd/SKILL.md)** — Test-driven development with a red-green-refactor loop. Builds features or fixes bugs one vertical slice at a time.
 - **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** — Actively build and sharpen a project's domain model — challenge terms against the glossary, stress-test with edge-case scenarios, and update `CONTEXT.md` and ADRs inline.
 - **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** — Shared discipline and vocabulary for designing deep modules: a lot of behaviour behind a small interface, placed at a clean seam, testable through that interface.
-- **[code-review](./skills/engineering/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (does it follow the repo's coding standards, plus a Fowler smell baseline?) and **Spec** (does it faithfully implement the originating issue/spec?), run as parallel sub-agents so neither pollutes the other.
-- **[independent-pr-review](./skills/engineering/independent-pr-review/SKILL.md)** — Fresh actionable defect review of an exact committed head and full base diff, for changes that could really hurt something; fixes are checked, not re-reviewed in full.
+- **[code-review](./skills/engineering/code-review/SKILL.md)** — Have a fresh reviewer read a branch, PR or work in progress for real defects, for whether it is what was asked, and against the repo's standards, for changes that could really hurt something; fixes are checked, not re-reviewed in full.
 - **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** — Work through an in-progress git merge or rebase conflict hunk by hunk, resolving by intent traced to each side's primary source, then finish the operation — never `--abort`.
 - **[wizard](./skills/engineering/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover.
 - **[pursue-goal](./skills/engineering/pursue-goal/SKILL.md)** — Drive an authorized long-horizon objective through adaptive research, discovery, delivery, and optimization loops until the evidence reaches a real stopping boundary.
@@ -269,7 +268,6 @@ General workflow tools, not code-specific.
 
 **User-invoked**
 
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)** — Get relentlessly interviewed about a plan or design until every branch of the design tree is resolved.
 - **[wait-what](./skills/productivity/wait-what/SKILL.md)** — Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `CONTEXT.md` vocabulary.
 
 **Model-invoked**
@@ -280,7 +278,7 @@ General workflow tools, not code-specific.
 - **[tool-fit](./skills/productivity/tool-fit/SKILL.md)** — Use fitting host tools for evidence, visuals, previews, and artifacts.
 - **[philosophy-review](./skills/productivity/philosophy-review/SKILL.md)** — Start, harden, and check a project's philosophy file (`PHILOSOPHY.md`), told from the owner's story.
 - **[second-opinion](./skills/productivity/second-opinion/SKILL.md)** — Think with another AI (Gemini) that reads the project for itself, in a fenced throwaway copy: say "ask Gemini", or the agent reaches for it on an open question.
-- **[grilling](./skills/productivity/grilling/SKILL.md)** — Resolve material decisions through focused interview rounds, reusing settled context.
+- **[grill-me](./skills/productivity/grill-me/SKILL.md)** — Get relentlessly interviewed about a plan or design, in focused rounds that reuse settled context, until every decision that matters is resolved.
 - **[teach](./skills/productivity/teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
 - **[status-report](./skills/productivity/status-report/SKILL.md)** — Connect verified progress to long-term project goals directly in chat with useful visuals; export a document or webpage on request.

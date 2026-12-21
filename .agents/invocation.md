@@ -5,7 +5,7 @@ Every `SKILL.md` in this repo is a skill. The one axis that splits them is **inv
 - **User-invoked** — reachable **only by the human typing its name**. Set `disable-model-invocation: true` in the frontmatter (Claude Code) and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The `description` is **human-facing**: a one-line summary read by a person browsing slash-commands. Strip trigger lists ("Use when the user says…").
 - **Model-invoked** — reachable by **model or user**. The default: omit `disable-model-invocation` and the `policy` block from `agents/openai.yaml`. The `description` is **model-facing** (see "What gets a skill noticed").
 
-Skills are mainly for the agent to reach for, so model-invoked is the normal case and a user-invoked skill needs a reason of its own. `autopilot` and `yolopilot` hand over authority, which only the human can give; `setup` changes how a whole repo is configured. `wait-what` and `advise` answer something only the human knows: that a message didn't land, or that they'd like a map. `grill-me` and `grill-with-docs` are short names the human types for work an agent already reaches through `/grilling` and `/domain-modeling`.
+Skills are mainly for the agent to reach for, so model-invoked is the normal case and a user-invoked skill needs a reason of its own. `autopilot` and `yolopilot` hand over authority, which only the human can give; `setup` changes how a whole repo is configured. `wait-what` and `advise` answer something only the human knows: that a message didn't land, or that they'd like a map. `grill-with-docs` is a short name the human types for work an agent already reaches through `/grill-me` and `/domain-modeling`.
 
 ## What gets a skill noticed
 
@@ -29,7 +29,7 @@ Invocation is discovery, not authority. A skill the agent picked up by itself, s
 `implement`, `triage` or `wayfinder`, may reuse delegated decisions; publishing, Git delivery, tracker updates, and
 dispatch still require the active request's authority. Advice-only requests remain advice-only.
 
-Dependencies are expressed as **`/skill`-style prose invocation** ("Run the `/grilling` skill"), not deep `../other-skill/FILE.md` cross-references. Shared reference docs live inside the skill that owns them; other skills reach that material by invoking the skill, not by linking across folders.
+Dependencies are expressed as **`/skill`-style prose invocation** ("Run the `/grill-me` skill"), not deep `../other-skill/FILE.md` cross-references. Shared reference docs live inside the skill that owns them; other skills reach that material by invoking the skill, not by linking across folders.
 
 ## Passive vs active domain work
 

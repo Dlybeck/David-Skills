@@ -13,7 +13,7 @@ Reach for it when the next step is *finding something out* — how a third-party
 | What you need | Reach for |
 | --- | --- |
 | An external fact a decision is waiting on | `research` |
-| A decision made *with* you, by interview | [grilling](../productivity/grilling.md) |
+| A decision made *with* you, by interview | [grill-me](../productivity/grill-me.md) |
 | A durable architecture decision, written into `CONTEXT.md` and ADRs | [grill-with-docs](./grill-with-docs.md) |
 | To find out whether an approach works in your codebase | [prototype](./prototype.md) |
 | A plan too big to hold in one session | [wayfinder](./wayfinder.md) |
@@ -68,4 +68,4 @@ Wayfinder can resolve ready research directly or through one bounded worker. Ext
 
 ## Where it fits
 
-A reach-for-it-anytime standalone: its findings can answer the request directly or inform [grilling](../productivity/grilling.md), [wayfinder](./wayfinder.md), or an autonomous [pursue-goal](./pursue-goal.md) run. For the whole map, see [advise](./advise.md).
+A reach-for-it-anytime standalone: its findings can answer the request directly or inform [grill-me](../productivity/grill-me.md), [wayfinder](./wayfinder.md), or an autonomous [pursue-goal](./pursue-goal.md) run. For the whole map, see [advise](./advise.md).

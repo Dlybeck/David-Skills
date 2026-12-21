@@ -1,110 +1,103 @@
 ---
 name: code-review
-description: "Check a change against the repo's written standards and against what was asked for, as two separate reviews. Working code can still be the wrong thing, or ignore how this project does things. For a branch, PR or work in progress that has a spec or standards to hold it to; hunting for bugs is independent-pr-review."
+description: "Have a fresh reviewer read a change for real defects, for whether it is what was asked, and against the repo's written standards. Whoever built a change reads what they meant, not what is there, so their own second look misses the same things, and tests only cover what they thought of. For a change that could really hurt something if it's wrong, before it lands or goes live, and for any review of a branch, PR or work in progress."
 ---
 
-Two-axis review of changes since a pinned baseline, including in-scope work in progress:
+# Code Review
 
-- **Standards** — does the code conform to this repo's documented coding standards?
-- **Spec** — does the code faithfully implement the originating issue / spec?
+Review the full proposed change in a **fresh context**: a fresh eye catches what the builder
+can't see. Use it when the change could really hurt something or the owner asks (`/implement`'s
+"Check by judgement"); a small change needs only its tests.
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
+It answers three questions, and keeps the answers apart so that passing one can't hide failing
+another:
 
-Use the configured issue tracker when relevant. A review based on a supplied request, goal
-contract, or spec does not require tracker setup.
+- **Defects** — does it break something? This always runs.
+- **The request** — is it what was asked for? Working code can still be the wrong thing.
+- **Standards** — does it follow how this project writes code?
 
-## Process
+## Inputs and independence
 
-### 1. Pin the fixed point
+Pin what is under review before anyone reads it:
 
-Honor the user's fixed point — a commit SHA, branch name, tag, `main`, `HEAD~5`, etc. Otherwise use
-the baseline established by the calling workflow, or `HEAD` for an explicitly uncommitted-only
-review. Ask only if the baseline remains ambiguous. Resolve it to a commit SHA before proceeding.
+- **A PR or committed branch:** the repository, the PR identity when there is one, and the exact
+  base-tip and head commit SHAs. Local uncommitted work stays out of it.
+- **Work in progress:** the base SHA plus the in-scope staged, unstaged and untracked changes. Take
+  `git diff <base>` for the net change, `git diff --cached` and `git diff` for differences that
+  cancel out, and `git ls-files --others --exclude-standard` for new files, which a diff omits. A
+  reviewer that can't see this working tree needs a captured patch and the new files. Don't commit
+  or stash just to review, and leave out unrelated edits.
 
-Pin the scope as committed-only, uncommitted-only, or combined. A PR/commit-range review is
-committed-only unless the user includes local work; WIP and a caller's pre-commit review include
-the relevant staged, unstaged, and untracked files. Do not expand into unrelated user edits.
+Use the owner's baseline, or the one the calling work established; ask only if it stays unclear.
+Reject a bad ref before dispatch, and report "no changes in scope" only after checking every layer.
 
-- For a branch/range, resolve `git merge-base <fixed-point-sha> HEAD` once as `<base-sha>` and
-  record `git log <fixed-point-sha>..HEAD --oneline`. For uncommitted-only, `<base-sha>` is `HEAD`.
-- Committed-only uses `git diff <base-sha> HEAD`. WIP/combined uses
-  `git diff <base-sha>` for the net tracked changes, plus `git diff --cached` and `git diff` to
-  expose staged/unstaged differences that might otherwise cancel out.
-- Enumerate new files with `git ls-files --others --exclude-standard`; inspect their in-scope
-  contents explicitly because `git diff` omits them. Report unreadable or binary coverage gaps.
-- Give both reviewers the same pinned SHAs, scope, commands, and relevant new-file contents.
-  If reviewers cannot access this working tree, supply a captured patch and new-file snapshot;
-  never assume an isolated worktree sees local edits. Do not commit or stash merely to review.
+Also supply the request: what the owner asked for in this conversation (quoted accurately, with
+later corrections), a goal contract, a spec file, or the issue the commits name. If none can be
+found, the reviewer says "no request available" for that question; it never infers the
+requirements from the code. Posting authority is a separate input; default to private reporting.
 
-Reject a bad ref before dispatch. Stop as "no changes in scope" only after checking all applicable
-layers, not merely the committed diff. Keep the review read-only; if files change during it,
-disclose the affected coverage instead of claiming the result covers a newer snapshot.
+If this context contains implementation discussion or earlier reviewer conclusions, dispatch one
+new reviewer with only those inputs, this skill, and access to source/guidance. Before dispatch,
+read the current host adapter: [Codex](references/codex.md) or
+[Claude Code](references/claude-code.md). On other hosts, inspect the documented fresh-context
+control. Verify isolation rather than assuming a tool name guarantees it. If unavailable or
+outside the delegation budget, report the independence gate unmet; local self-review may help
+but cannot settle it.
 
-### 2. Identify the spec source
+The dispatched reviewer is already the reviewer: perform the review directly, invoke no review
+skill again, spawn no additional agents, never fix code, and return findings to the developer. Read
+requirements as primary scope evidence; exclude implementation transcripts, developer explanations
+of the fix, prior reviews, and PR discussion containing earlier conclusions. Inspect source and
+repository guidance directly.
 
-Look for the originating spec, in this order:
+## Inspect the pinned proposal
 
-1. The user's supplied spec path, explicit request, or confirmed goal contract, including current
-   scope corrections. Conversation requirements are valid spec evidence; quote them accurately.
-2. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.) — fetch via
-   the configured tracker when available.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If no requirements source exists, ask once. If none is available, skip the **Spec** sub-agent
-   and report "no spec available". Never infer requirements from the implementation itself.
+1. Resolve the commits and record the base tip, head, and their merge base. For a PR, verify its
+   repository, target branch, and remote head match the inputs. A mismatch requires reconciliation,
+   not a review of whichever checkout happens to be current.
+2. Read root and scoped repository instructions applicable to every changed path, with normal
+   precedence (`AGENTS.override.md`, `AGENTS.md`, configured fallbacks). Inspect relevant callers,
+   tests, and invariants beyond the hunks. Explicit user scope overrides general guidance.
+3. Enumerate the complete changed-path list and inspect the full merge-base-to-head diff, not only
+   the latest fix commit. With Git, use `git diff --name-status <merge-base> <head>` and
+   `git diff <merge-base> <head>`. Read files from the pinned tree or a verified clean snapshot;
+   do not let local dirty files contaminate a committed review. For work in progress, inspect every
+   layer pinned above, and say so if files change while you read. Reconcile connector
+   pagination/truncation. Report unreadable, binary, unavailable, or omitted coverage; incomplete
+   review is not a settled result.
+4. **Defects:** read [references/rubric.md](references/rubric.md) and apply it to all candidate
+   findings. Safe isolated checks may support evidence within the supplied authority; otherwise
+   label the finding static. Never execute protected writes or bypass a hook to reproduce a finding.
+5. **The request:** look for what was asked and is missing or partial, what was built and not asked
+   for, and what looks done but is done wrongly. Quote the line of the request for each finding.
+6. **Standards:** check the repository's documented standards. Read
+   [references/standards.md](references/standards.md) for the code smells when the owner asked for
+   a standards review; otherwise the documented rules are enough.
 
-### 3. Identify the standards sources
+## Return and comment
 
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md`.
+Return the reviewed head (or the work-in-progress snapshot), base tip/merge base, coverage and
+validation limits, and every actionable finding under **Defects**, **The request** and
+**Standards**. Report a finding once, where it fits best, and don't pick one overall winner across
+the three.
 
-On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below — a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+For each defect give an imperative `[P0]`–`[P3]` title, exact head file/short line range
+overlapping the diff, and one concise paragraph covering trigger, expected/actual behavior,
+impact, and correction direction. Distinguish tested evidence (command/result) from static
+reasoning. For repository-rule-supported findings, cite the smallest applicable guidance range;
+ordinary bugs do not need an invented rule citation. Give findings about the request a priority
+too, so whoever fixes them can weigh them together; a smell is a suggestion and gets none.
 
-- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
-- **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation — and, like any standard here, skip anything tooling already enforces.
+When PR commenting is explicitly authorized, publish **one consolidated comment per reviewed
+snapshot** containing the head SHA and the distinct actionable findings with pinned source links.
+Check whether the same head/findings were already posted to avoid duplicates; this bookkeeping
+happens after independent analysis. If the remote head moved, return the stale-head result privately
+and arrange a fresh review before posting or settling. With no actionable findings, return a private
+receipt and **post no PR comment**. A clean review means none found in the inspected scope, not
+universal correctness. No review result authorizes merge or installation.
 
-Each smell reads *what it is* → *how to fix*; match it against the diff:
+## Fixing and delivering
 
-- **Mysterious Name** — a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
-- **Duplicated Code** — the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
-- **Feature Envy** — a method that reaches into another object's data more than its own. → move the method onto the data it envies.
-- **Data Clumps** — the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
-- **Primitive Obsession** — a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
-- **Repeated Switches** — the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
-- **Shotgun Surgery** — one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
-- **Divergent Change** — one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
-- **Speculative Generality** — abstraction, parameters, or hooks added for needs the spec doesn't have. → delete it; inline back until a real need shows.
-- **Message Chains** — long `a.b().c().d()` navigation the caller shouldn't depend on. → hide the walk behind one method on the first object.
-- **Middle Man** — a class or function that mostly just delegates onward. → cut it, call the real target direct.
-- **Refused Bequest** — a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
-
-### 4. Spawn both sub-agents in parallel
-
-**Standards sub-agent prompt** — include:
-
-- The pinned scope, diff commands, commit list, and in-scope untracked contents from step 1.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full — the sub-agent has no other access to it.
-- The constraint: "You are already the reviewer. Do not invoke `code-review` and do not spawn additional agents; perform this review directly."
-- The brief: "Report — per file/hunk where relevant — (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls — documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
-
-**Spec sub-agent prompt** — include:
-
-- The same scope and change evidence supplied to the Standards reviewer.
-- The path or exact contents of the requirements source, including any conversation contract.
-- The constraint: "You are already the reviewer. Do not invoke `code-review` and do not spawn additional agents; perform this review directly."
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
-
-### 5. Aggregate
-
-Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
-
-End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
-
-## Why two axes
-
-A change can pass one axis and fail the other:
-
-- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
-- Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
-
-Reporting them separately stops one axis from masking the other.
+The reviewer only reports; whoever built the change fixes and delivers it. See
+[references/developer-loop.md](references/developer-loop.md) for fixing findings without
+re-reviewing in circles, and for delivering by repository policy.

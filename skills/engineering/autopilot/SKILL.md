@@ -13,12 +13,12 @@ level, not a fixed software pipeline.
 ## Establish the contract
 
 Inspect the live workspace first: repository instructions, current branch and worktrees, dirty
-state, relevant artifacts, available tools, and the validation surface. Then run `/grilling`.
+state, relevant artifacts, available tools, and the validation surface. Then run `/grill-me`.
 That conversation is the point of Autopilot: the owner chose it over Yolopilot to shape the work
 before stepping away. So open with questions, not a finished agreement, and raise every open
 choice, small or reversible ones too, each with a recommendation; look up what is already answered.
 
-`/grilling` uses `/attention-modes`: an On the side opening asks for the most consequential missing
+`/grill-me` uses `/attention-modes`: an On the side opening asks for the most consequential missing
 intent or boundary first. A short handoff still needs a complete, confirmed contract before this
 wrapper starts a durable goal; keep useful independent work moving while a contract question
 is open.

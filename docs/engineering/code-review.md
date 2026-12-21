@@ -1,103 +1,110 @@
 ## What it does
 
-`code-review` reviews changes since a pinned baseline along two axes, including relevant uncommitted work when reviewing work in progress. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating request, goal contract, issue, or [spec](https://www.aihero.dev/ai-coding-dictionary/spec) asked for. Each axis runs in its own [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) so neither sees the other's reasoning.
+`code-review` has a fresh [subagent](https://www.aihero.dev/ai-coding-dictionary/subagent) or isolated [session](https://www.aihero.dev/ai-coding-dictionary/session) read a complete change, without the conversation that built it or anyone's earlier conclusions. It answers three questions and reports them apart: does it break something, is it what was asked for, and does it follow how this project writes code. Kept apart, a change that passes one can't hide failing another.
 
-The two axes are never merged and never re-ranked. The report ends with a worst issue *per axis* and refuses to name a single winner across them, because a change can pass one axis and fail the other: code that follows every convention while implementing the wrong thing passes Standards and fails Spec; code that does exactly what the [ticket](https://www.aihero.dev/ai-coding-dictionary/ticket) asked while breaking the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
+It took in the former `independent-pr-review` on 2026-12-21. Before that, `code-review` checked only the request and the standards, with one reviewer each, and in five weeks of logged use nobody loaded it. One reviewer now reads the change once for all three.
 
 ## When to reach for it
 
-Type `/code-review`, or the agent reaches for it automatically when you ask to review a branch, a PR, work in progress, or anything "since X".
+Type `/david-skills:code-review`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it when the task fits. In Claude Code the short `/code-review` is Claude Code's own command; see below.
 
 | Your situation | Reach for |
 | --- | --- |
-| A diff exists and you want to know if it is built right *and* is the right thing | `code-review` |
-| You want bugs hunted in the diff — null paths, races, off-by-one | [independent-pr-review](./independent-pr-review.md) for a fresh pinned-head defect review |
-| Nothing is written yet and you want it written test-first | [tdd](./tdd.md) |
-| A whole spec needs building, review included | [implement](./implement.md), which calls this skill itself |
+| A change that could really hurt something, or you want a branch, PR or work in progress reviewed | `code-review` |
+| A small change | Its tests, run by whoever built it; no reviewer needed |
+| A direction worth questioning before it is built | [second-opinion](../productivity/second-opinion.md) |
 | The whole codebase has drifted, not one diff | [re-architect](./re-architect.md) |
 | Something is broken and you do not know why | [diagnosing-bugs](./diagnosing-bugs.md) |
 
-The baseline comes from you or the calling workflow; an uncommitted-only review uses `HEAD`.
-It asks when the baseline remains ambiguous and validates it before spawning reviewers.
-Committed-only reviews stay confined to their range; pre-commit and WIP reviews also cover
-relevant staged, unstaged, and new files without pulling in unrelated edits.
-
 ## Prerequisites
 
-The Standards axis needs nothing. It reads whatever the repo documents (`CODING_STANDARDS.md`, `CONTRIBUTING.md`, and the like) and falls back on a built-in baseline when the repo documents nothing.
+A baseline, source access, and an available fresh reviewer within the delegation budget. A committed review pins exact commits and leaves local edits out; a work-in-progress review includes the relevant staged, unstaged and new files, and never commits or stashes them to do it.
 
-The Spec axis needs a requirements source, not necessarily a formal document. It looks in this order:
+To judge whether a change is what was asked, it needs the request: your own words in the conversation, a goal contract, a spec file, or the issue the commits name. Without one it says so rather than inventing requirements from the code. Posting findings requires explicit authority; private review is the default.
 
-1. Your supplied spec, explicit request, or confirmed goal contract, including current corrections.
-2. Issue references in the commit messages (`#123`, `Closes #45`, a GitLab `!67`), fetched through the configured tracker.
-3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature name.
-4. Asking you.
+## Standards and smells
 
-Tracker lookup uses `docs/agents/issue-tracker.md` when available. A supplied request or document
-does not require [setup](./setup.md). With no requirements source at all, the Spec sub-agent is
-skipped and the report says "no spec available" rather than inventing requirements.
+The repo's own documentation comes first, and it always overrides. When you ask for a standards review, twelve Fowler code smells from _Refactoring_ ch.3 sit underneath as a floor, each a judgement call ("possible Feature Envy") and never a hard violation. An ordinary review leaves the smells out, so its findings stay about things worth fixing.
 
-## The two axes
+## Fixing what it finds
 
-| | Standards | Spec |
-| --- | --- | --- |
-| Question | Is it built right? | Is it the right thing? |
-| Reads | The repo's documented standards, plus the smell baseline | The originating request, goal contract, issue, or spec |
-| Reports | Documented breaches (can be hard), and smells (always judgement calls) | Missing or partial requirements, scope creep, requirements implemented wrongly |
-| Every finding cites | The standards file and the rule, or the named smell plus the hunk | The requirement in its source |
+The reviewer reports; whoever built the change fixes it and checks the fixes. A second full review
+happens only when the fixes changed what was reviewed, never as a matter of course: each round
+costs time and money, and depth is no substitute for judging what could break. Authorized
+findings go into one consolidated PR comment; a clean review posts nothing.
 
-A generic review skill that does not know your standards is the thing this design is trying to avoid — it flags what is deliberate in your codebase and misses the invariants your codebase actually depends on. So the repo's own documentation is the [primary source](https://www.aihero.dev/ai-coding-dictionary/primary-source) on the Standards axis, and **the repo always overrides**.
+## The promotion PR
 
-The **smell baseline** is the floor underneath it: twelve Fowler code smells from _Refactoring_ ch.3 — Mysterious Name, Duplicated Code, Feature Envy, Data Clumps, Primitive Obsession, Repeated Switches, Shotgun Surgery, Divergent Change, Speculative Generality, Message Chains, Middle Man, Refused Bequest. Each is a labelled heuristic ("possible Feature Envy"), never a hard violation, and each is stated as *what it is* → *how to fix*, so a finding arrives with a move attached rather than a complaint. Anything your linter already enforces is skipped by both axes.
+Where `main` is human-owned and `dev` is agent-owned, finished work reaches you as one open PR
+from `dev` into `main`. The agent opens or updates it when you ask for a release, after checking
+one pinned `dev` SHA: pushed, tests passing, CI green. The report says, for each piece of work,
+what was asked, what changed, how it was checked, and what's left open, and lists anything else on
+`dev`. When you comment, the agent fixes it through `dev`, which updates the same PR, and replies
+on each thread with `🤖 Agent:`. You merge with **Create a merge commit**. The steps live in
+[promotion PR](../../skills/engineering/code-review/references/promotion-pr.md).
 
 ## Common questions
 
-**It collides with Claude Code's own `/code-review`. What do I do?**
+**It has the same name as Claude Code's own `/code-review`. Which one runs?**
 
-This is the most reported problem with the skill, and it is not fixed. Claude Code ships its own `/code-review`, which does something different — it hunts bugs in the diff, where this one checks spec compliance and repo standards. Installing this library means one of them wins, and which one wins depends on how you installed. Via the plugin marketplace, everything is aliased under a `david-skills:` prefix and the built-in becomes hard to reach at the unqualified name; via a plain skills install, the local file wins and this skill shadows the built-in. One clean answer is to remove Claude Code's built-in skills entirely: a large [context](https://www.aihero.dev/ai-coding-dictionary/context) saving, and the collision stops mattering. The shadowing itself is arguably a Claude Code [harness](https://www.aihero.dev/ai-coding-dictionary/harness) bug — a skill author should be free to name a skill anything — so the other answer is to rename the local copy. Editing the frontmatter or renaming the directory gets undone by `npx skills update`; the durable workaround reported by users is to fork the skill to a new name and drop `code-review` from the managed set, keeping a note of the commit you forked from so you can re-sync by hand.
+Typed plainly, `/code-review` is Claude Code's own: a bug hunt over the diff. This one is `/david-skills:code-review`, because plugin skills carry the plugin's name. Asking for a review in plain words can bring in either.
 
-**Its sub-agents keep invoking `/code-review` again and spawn more agents.**
+**Should I run it in the same session that wrote the code?**
 
-That was an upstream bug reproduced in more than one harness, with one report reaching 50-plus agents. David Skills adds the same hard constraint to both reviewer briefs: the Standards and Spec workers are already the reviewers, must not invoke `code-review`, and must not spawn more agents. A normal run therefore creates at most those two first-level reviewers.
-
-**Should I run it in the same [session](https://www.aihero.dev/ai-coding-dictionary/session) that wrote the code?**
-
-Prefer a fresh one. As one reader put it: "Same context reviewing itself isn't review, it's confirmation bias with a slash command." The reviewing agent in the authoring session holds every assumption that shaped the code, which is exactly the context an independent reviewer would not have. [Implement](./implement.md) no longer runs it on every change; invoking `/code-review` yourself from a clean session is the honest version.
-
-**After every ticket, or once at the end?**
-
-Both work, and the skill does not decide for you. Per-ticket keeps each diff small enough that the Spec axis has one clear spec to check against, which is the mode `implement` uses. Batching to the end of a branch catches interactions between tickets that the per-ticket passes each miss. If you are unsure, review per ticket and run one final pass against the branch point.
+You can. The skill hands the change to a reviewer that has not seen the conversation, which is the point of it. A session that reviews its own work holds every assumption that shaped the code.
 
 **Can I trust the findings?**
 
-Not without checking. Sub-agent output is a hypothesis, not evidence — one team reported a dozen breaking changes that prose-based reviews had waved through. The skill aggregates the two reports verbatim or lightly cleaned rather than re-verifying each claim against the files, so a finding can cite the wrong location or overstate an impact. Read the citation on each finding before acting on it. That every finding is required to carry one — a standards rule, a smell plus its hunk, or a spec line — is what makes this checkable at all.
+Read the evidence on each one. A finding says whether it was tested or only reasoned from the source, and names its file and lines, so it can be checked before anyone acts on it.
 
-**Why does it find new problems every single time I run it?**
+**Why does it find new things every time I run it?**
 
-Because fixes create new surface, and because the judgement-call half of the Standards axis is not deterministic between runs. One reader described the loop plainly: "/code-review and /improve-code-architecture always find new stuff every time. I implement fixes, rerun these skills, and again and again." There is no convergence guarantee. Treat a pass as a list of leads, act on the ones with a cited rule behind them, and stop — do not run it in a loop until it comes back clean, because it will not.
+Fixes create new surface, and judgement differs between runs. Treat a pass as a list of leads, act on the real ones and stop; it is not something to repeat until it comes back clean.
 
-**Does it review my uncommitted work?**
+**Will it post findings or merge automatically?**
 
-Yes, for WIP and pre-commit reviews. It includes tracked edits in the index and working tree,
-plus the contents of relevant untracked files. Both reviewers receive the same scope and evidence,
-even if they run in isolated worktrees. It does not commit or stash your work to make it visible.
-A committed-only PR review does not silently include local edits.
+Commenting depends on the active request's explicit authority. Delivery follows repository branch
+ownership and applicable standing grants once its checks pass; explicit task restrictions win.
+
+| Boundary | Settled result |
+| --- | --- |
+| Authorized agent-owned integration | Complete and verify integration without repeat approval |
+| Human-owned promotion | Request its stated human decision on the exact proposal |
+| Missing policy or authority | Preserve a reviewable result and identify the dependent decision |
+
+Tests and clean review cannot supply authority. Installation remains separate: updated source
+does not prove an active installed skill changed.
+
+**Can an agent merge the promotion PR, even by accident?**
+
+Not through any command the plugin hook can read. It lets agents open the PR only from head `dev`.
+It blocks `gh pr merge` and auto-merge into `main` (and blocks them too when the base can't be
+checked), along with `gh api` merges and ref writes, gh aliases, and force-pushes of `dev`. The
+one write it lets through is creating a `main` that does not exist yet, with a plain `gh api`
+call that GitHub itself rejects if the branch is already there. The
+hook reads command text, so a command built at runtime or run from a script is outside what it
+sees. For a hard guarantee, use branch protection on `main`, which you set on GitHub. Squash or
+rebase merges make the release refuse, so use **Create a merge commit**.
+
+**What if reviewer and developer keep disagreeing?**
+
+The developer keeps the finding beside its answer and brings you a real deadlock. Another round
+of the same review is not progress. You can interrupt the work at any point.
 
 ## It's working if
 
-- It refuses a bad ref before dispatch and reports no changes only after checking every in-scope layer.
-- New files and uncommitted changes appear in a WIP review; unrelated edits remain outside its scope.
-- The report arrives as two separate blocks under `## Standards` and `## Spec`, not one merged list.
-- Every Standards finding names either a rule in one of your repo's files or one of the twelve smells, with the hunk quoted; every Spec finding quotes the originating requirement.
-- The closing summary gives a worst issue per axis and declines to pick an overall winner.
-- With no spec available, the Spec block says so instead of listing requirements it inferred from the code.
+- The report names the exact snapshot and comparison it covered, and any gap in coverage.
+- Defects, the request and standards arrive as separate sections, with no overall winner picked.
+- Each defect states a precise trigger, impact, location, and evidence; each finding about the request quotes the line it falls short of.
+- New files and uncommitted changes appear in a work-in-progress review; unrelated edits stay out.
+- Small changes ship on their tests; fixes are checked, not re-reviewed in full; clean passes add no noise to the PR.
+- There is never more than one open promotion PR, its head matches `dev`, and every review comment
+  you sent back has a `🤖 Agent:` reply naming its commit.
 
 ## Where it fits
 
-`code-review` is the review step at the tail of the build chain — `grill-with-docs → to-spec → to-tickets → implement → code-review` — and also stands alone on any branch or PR you point it at.
-
-- [implement](./implement.md) is the closest neighbour: it drives the build and calls this skill as its own closing review before committing.
-- [to-spec](./to-spec.md) and [to-tickets](./to-tickets.md) produce the document the Spec axis checks against; a vague spec makes that axis vague.
-- [re-architect](./re-architect.md) is the whole-codebase counterpart — this skill only ever looks at one diff.
-
-[advise](./advise.md) routes across the whole set when you are unsure which skill the situation wants.
+The fresh eye that [implement](./implement.md) and the autonomous pilots bring in when a change
+earns it, and a standalone on any branch or PR you point it at. [to-spec](./to-spec.md) and
+[to-tickets](./to-tickets.md) write down the request it checks against, and
+[re-architect](./re-architect.md) looks at the whole codebase where this looks at one change.
+[advise](./advise.md) maps the flows.

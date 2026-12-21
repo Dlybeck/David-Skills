@@ -17,7 +17,7 @@ Several skills sit close to it. Which one you want depends on what the actual pr
 | The shape of one module — its interface, its seam, its depth | `codebase-design` |
 | The *words of the domain* — "account" means three things, two people mean different things by "cancellation" | [domain-modeling](./domain-modeling.md) |
 | You don't yet know *which* module to redesign | [re-architect](./re-architect.md) — the survey that finds candidates |
-| You want the design argued with, not just named | [grilling](../productivity/grilling.md) |
+| You want the design argued with, not just named | [grill-me](../productivity/grill-me.md) |
 | There's a concrete behaviour to build and you want tests that survive a refactor | [tdd](./tdd.md) |
 
 ## The vocabulary

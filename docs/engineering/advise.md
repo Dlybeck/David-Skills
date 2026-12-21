@@ -80,8 +80,7 @@ shared review loop. Explicit task restrictions win.
 
 | Review needed | Practice |
 | --- | --- |
-| Fresh defect review for a change that could really hurt something | [independent-pr-review](./independent-pr-review.md) |
-| Separate Standards and Spec axes, including local work in progress | [code-review](./code-review.md) |
+| A fresh review of a change that could really hurt something, including local work in progress | [code-review](./code-review.md) |
 
 ## Common questions
 
@@ -94,7 +93,7 @@ during long waits and deadline stops can be enforced exactly.
 
 **Isn't there just a list of the skills in the right order?**
 
-People keep asking for one in the README. This skill is that list — it is what it exists for. A static table would say `wayfinder → to-spec → to-tickets → implement → code-review` and be wrong for most situations, because the interesting parts are the branches — is there a codebase, does the build span sessions, can this question be settled by talking. The honest cost is that the router is hand-maintained and lags the repo. `/grilling` and `/resolving-merge-conflicts` both shipped long before the router named them.
+People keep asking for one in the README. This skill is that list — it is what it exists for. A static table would say `wayfinder → to-spec → to-tickets → implement → code-review` and be wrong for most situations, because the interesting parts are the branches — is there a codebase, does the build span sessions, can this question be settled by talking. The honest cost is that the router is hand-maintained and lags the repo. `/grill-me` and `/resolving-merge-conflicts` both shipped long before the router named them.
 
 **It told me half the skills aren't installed.**
 

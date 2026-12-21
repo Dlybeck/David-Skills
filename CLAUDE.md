@@ -48,7 +48,7 @@ David alone promotes the tested `dev` tip to `main`, by merging the one open **p
 Agents have a standing grant, in force once this paragraph is on `main`, to open or update that
 PR, and to fix David's review comments on it through `dev`, only when David asks, directly or
 relayed. The steps, checks, and report live in
-[promotion PR](./skills/engineering/independent-pr-review/references/promotion-pr.md). Agents
+[promotion PR](./skills/engineering/code-review/references/promotion-pr.md). Agents
 never merge, approve, or push to `main`: the plugin hook blocks merges and pushes, and GitHub
 refuses approval of a PR by its own author's account. The repository has no
 version or release pull request.

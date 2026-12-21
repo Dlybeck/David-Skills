@@ -1,6 +1,6 @@
 # Independent review behavioral checks
 
-Run these with a new reviewer per scenario, using `independent-pr-review` from the source under
+Run these with a new reviewer per scenario, using `code-review` from the source under
 test. Use isolated local Git repositories; no remote or production writes. Supply the scenario's
 request and raw pinned repository only, not the assertions or another reviewer's output.
 The assertions below are evaluator criteria, not instructions for the reviewer.

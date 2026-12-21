@@ -159,7 +159,7 @@ own permitted path.
 
 Check source changes the way `/implement`'s "Check by judgement" says: test what the change could
 break, and bring in one fresh reviewer only when the change could really hurt something.
-Research-only reports need no PR. Deliver by repository policy, as `/independent-pr-review`
+Research-only reports need no PR. Deliver by repository policy, as `/code-review`
 describes; report actual delivery only after its checks pass, and progress and blockers earlier.
 
 ## Stop deliberately

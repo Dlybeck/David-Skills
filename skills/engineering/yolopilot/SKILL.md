@@ -41,7 +41,7 @@ retain provisional assumptions as history, and do not turn a question into a cha
 
 Commit in small, intelligible steps. Before delivery, check the change the way `/implement`'s
 "Check by judgement" says, using the provisional interpretation and later corrections as the
-request. Route the result as `/independent-pr-review` describes: a review branch by default, or
+request. Route the result as `/code-review` describes: a review branch by default, or
 the agent-owned target where policy already allows it. Neither the provisional interpretation
 nor the Yolopilot label can widen authority or override an explicit task restriction.
 

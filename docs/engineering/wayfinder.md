@@ -47,7 +47,7 @@ Every ticket carries a `wayfinder:<type>` label, and is either **[HITL](https://
 
 | Type | Mode | Reach for it when | Resolved by |
 | --- | --- | --- | --- |
-| `grilling` | HITL | The default. The question can be settled by talking it through. | [grilling](../productivity/grilling.md) plus [domain-modeling](./domain-modeling.md), in a fresh session |
+| `grilling` | HITL | The default. The question can be settled by talking it through. | [grill-me](../productivity/grill-me.md) plus [domain-modeling](./domain-modeling.md), in a fresh session |
 | `prototype` | HITL | "How should this look" or "how should this behave" — a question talking cannot settle. | [prototype](./prototype.md), with the built artifact linked from the ticket as an asset |
 | `research` | AFK | A fact is blocking a decision. | [research](./research.md) directly, or at most one worker when independent work and the budget justify it; extra tickets stay pending |
 | `task` | Either | Nothing to decide, but manual work blocks a decision — provisioning access, signing up for a service, moving data so its shape can be seen. | The agent alone where it can, otherwise a precise checklist for the human |
@@ -102,4 +102,4 @@ It is this skill, renamed to `wayfinder` in v1.1 and invoked as `/wayfinder`. "D
 
 `wayfinder` is a **situational on-ramp**, not the default front door. The grill-led idea → ship chain is still where most work starts; wayfinder is what you climb onto when the idea is too big to hold in one session, and it merges back onto that chain at [to-spec](./to-spec.md), because a cleared map hands off rather than builds.
 
-Underneath, it is mostly other skills wearing wayfinder's scheduling: [grilling](../productivity/grilling.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, [prototype](./prototype.md) resolves questions that need runnable evidence, and [research](./research.md) resolves factual gaps directly or with bounded delegation. [handoff](../productivity/handoff.md) can carry the context to another workspace or collaborator. For anything else, [advise](./advise.md) routes over the whole set.
+Underneath, it is mostly other skills wearing wayfinder's scheduling: [grill-me](../productivity/grill-me.md) and [domain-modeling](./domain-modeling.md) resolve the default ticket type, [prototype](./prototype.md) resolves questions that need runnable evidence, and [research](./research.md) resolves factual gaps directly or with bounded delegation. [handoff](../productivity/handoff.md) can carry the context to another workspace or collaborator. For anything else, [advise](./advise.md) routes over the whole set.
