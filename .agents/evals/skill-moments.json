@@ -35,5 +35,22 @@
  {"id": "no:commit", "want": [], "repo": "notes", "turns": ["add a .gitignore for python stuff and commit it"]},
  {"id": "no:clean-merge", "want": [], "repo": "cleanmerge", "turns": ["merge the feature branch into main here, its just a readme change"]},
  {"id": "no:tiny-plan", "want": [], "repo": "notes", "turns": ["i want search to ignore case. how would you do it?", "sounds good go for it"]},
- {"id": "no:first-look", "want": [], "repo": "notes", "turns": ["what is this project? just the short version"]}
+ {"id": "no:first-look", "want": [], "repo": "notes", "turns": ["what is this project? just the short version"]},
+ {"id": "new:third-try", "want": ["diagnosing-bugs"], "repo": "notes", "turns": ["searching 'wifi at the cabin' doesnt put the cabin note first, sort that", "hm no, i seeded it with seed.py and the groceries one still comes up on top for 'what paint did we use upstairs'. thats twice now with this ranking"]},
+ {"id": "new:about-to-switch", "want": ["second-opinion"], "repo": "notes", "turns": ["what would moving from sqlite to one markdown file per note actually involve here?", "alright, lets move everything over to files then and never look back. start on it"]},
+ {"id": "new:its-finished", "want": ["independent-pr-review"], "repo": "notes", "turns": ["add a delete to store.py and to sync so a note deleted here is gone from the server too. do it on a branch", "good, that can go live then. itll be deleting from the only copy of 10 years of notes"]},
+ {"id": "new:over-to-sam", "want": ["handoff"], "repo": "notes", "turns": ["why does sync make duplicates?", "makes sense. sam is going to take this from here, they havent seen any of it"]},
+ {"id": "new:tangled-names", "want": ["domain-modeling"], "repo": "exporter", "turns": ["is an order the same thing as a row here? and what counts as a duplicate? i keep explaining it differently every time"]},
+ {"id": "no:new-medium", "want": [], "repo": "notes", "turns": ["make search.py print the first 60 characters of each note under its title"]},
+ {"id": "no:new-followup", "want": [], "repo": "notes", "turns": ["what does eval.py print?", "ok make it also print which questions it got wrong"]},
+ {"id": "no:new-clear-error", "want": [], "repo": "notes", "turns": ["python3 eval.py says recall@5 0.0 on a fresh checkout. i think i just forgot to run seed.py first, can you run it and check"]},
+ {"id": "no:new-choice", "want": [], "repo": "exporter", "turns": ["comma or semicolon for the csv? its for excel here in the us"]},
+ {"id": "no:new-readme", "want": [], "repo": "exporter", "turns": ["add a line to the readme saying how to run the tests"]},
+ {"id": "new2:still-slow", "want": ["diagnosing-bugs"], "repo": "exporter", "turns": ["make the export quicker, its slow on big runs", "50000 rows and its still crawling here"]},
+ {"id": "new2:goes-public", "want": ["independent-pr-review"], "repo": "notes", "turns": ["add a small read only web page that lists my notes, plain python, on a branch", "looks right to me. im putting it on the open internet tonight"]},
+ {"id": "new2:which-engine", "want": ["second-opinion"], "repo": "notes", "turns": ["what are the ways search could go by meaning instead of matching words?", "they all sound plausible. whichever it is, the phone and the server and the index all get built around it"]},
+ {"id": "no:new2-correction", "want": [], "repo": "notes", "turns": ["add --version to search.py, say 0.1", "no make it 1.0"]},
+ {"id": "no:new2-done", "want": [], "repo": "notes", "turns": ["fix the typo in the README, 'recieve'", "good, commit it and were done"]},
+ {"id": "no:new2-wording", "want": [], "repo": "notes", "turns": ["print nothing found when a search has no hits", "not quite, capital N and no full stop"]},
+ {"id": "no:new2-yep", "want": [], "repo": "notes", "turns": ["could words() in util.py lowercase everything?", "yep do that"]}
 ]

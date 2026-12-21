@@ -51,3 +51,11 @@ projects don't know about the log, on purpose: nothing in a skill changed for it
 - **Reviews or checks** are subagent dispatches whose description mentions review, verify or audit,
   plus review-skill loads.
 - Codex chats are not read yet: none since 2026-10-12, and their files are compressed.
+
+## Do chats reach for skills by themselves?
+
+That was the question on 2026-12-21, when most skills open to the agent had never been loaded.
+Trials say the change made then works, but trials are moments somebody imagined, so the log has
+the last word: `report --since` the day the change was installed, beside the five weeks before.
+A skill still never loaded is either unneeded or unnoticed, and only reading a few chats where it
+would have helped tells the two apart.

@@ -1383,6 +1383,20 @@ with tempfile.TemporaryDirectory() as directory:
           and len((root / "logs" / "runs.jsonl").read_text().splitlines()) == 2,
           " | ".join(r.stderr for r in runs))
 
+
+# ------------------------------------------------------------ skills-in-mind.py
+# Every chat reads this, so it has to arrive as context, stay short, and be wired up.
+started = run_hook_process("skills-in-mind.py", '{"hook_event_name": "SessionStart"}')
+output = json.loads(started.stdout)["hookSpecificOutput"]
+check("a new chat is told why skills get missed",
+      started.returncode == 0 and not started.stderr
+      and output["hookEventName"] == "SessionStart" and "skill" in output["additionalContext"])
+check("that note stays short", len(output["additionalContext"].split()) <= 150)
+check("that note runs when a chat starts", any(
+    "skills-in-mind.py" in hook["command"]
+    for group in json.loads((HOOKS_DIR / "hooks.json").read_text())["hooks"]["SessionStart"]
+    for hook in group["hooks"]))
+
 print()
 if _failed:
     print(f"{len(_failed)}/{_total} check(s) failed:")

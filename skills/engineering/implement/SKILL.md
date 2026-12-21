@@ -13,6 +13,10 @@ compatible local toolchains and packages, set up isolated test resources, and re
 dependency discovered mid-task is setup work, not a reason to stop for another approval. If
 setup fails, try another project-compatible route and keep independent work moving.
 
+A direction is cheapest to change just before it's built. When the work ahead would be expensive
+to undo, or a lot will rest on it, bring in another mind first with `/second-opinion`: the user
+agreeing settles what they want, not whether anyone has seen what's wrong with it.
+
 ## What needs the owner
 
 A few things are the owner's alone, because they cost money, can't be undone, or are a line the

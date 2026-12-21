@@ -10,11 +10,14 @@ import json
 
 IDEA = (
     "The david-skills skills hold what the owner has learned about doing some kinds of work well. "
-    "They get missed for one reason: the work seems to go fine without them. You have an answer, it "
-    "sounds right, and nothing prompts a second look, which is how a wrong cause, a weak plan or an "
-    "unread change gets built on. So being able to do it yourself says little about whether a skill "
-    "would help. As the work turns, in the middle as much as at the start, see whether one was made "
-    "for this moment, and load it before carrying on your own way. Small plain jobs need none of this."
+    "They get missed for one reason: the work seems to go fine without them. You have an answer, "
+    "it sounds right, and nothing prompts a second look, which is how a wrong cause, a weak plan "
+    "or an unread change gets built on. It happens most once work is under way. A reply that says "
+    "the last answer didn't hold, or that settles a direction or calls something finished, feels "
+    "like a cue to carry on, and it is really the moment that decides whether the next hours are "
+    "well spent. So before acting on a message like that, see whether a skill was made for where "
+    "the work now stands, and load it even if you could go on without it. Small plain jobs need "
+    "none of this."
 )
 
 print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": IDEA}}))

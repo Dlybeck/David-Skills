@@ -13,6 +13,8 @@ An agent rarely misses a skill because it can't tell what the skill is for. It m
 
 `hooks/skills-in-mind.py` gives every new chat the reason to look. The description then has to win the moment, and it does that by saying what goes wrong without the skill. "Use when the user asks to debug" waits for a request that never comes in those words; "a cause that sounds right from reading the code is often the wrong one" speaks to the agent that is about to trust one. A list of trigger phrases also covers only the phrasings somebody thought of.
 
+Each is weak alone. On eight hard moments, most of them arising midway through a chat, the note alone and the descriptions alone each got three; together they got all eight. Midway is where skills are missed most, because a reply that settles something feels like a cue to carry on.
+
 `scripts/skill_trials.py` plays such moments to fresh chats, and ordinary small jobs too, because a skill that turns up where it isn't needed costs as much trust as one that never does. Run it when a description or the hook's words change.
 
 Each harness excludes a user-invoked skill from the model's reach in its own way, so nothing but the human can fire it — no other skill can. A user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.
