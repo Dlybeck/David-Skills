@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Evidence-driven diagnosis for hard bugs and performance regressions, including local repro setup. Use when the user asks to diagnose/debug an unclear failure or slowness; a straightforward known fix need not run the full investigation.
+description: "Find the real cause of a bug or slowdown by first making it fail on demand. A cause that sounds right from reading the code is often the wrong one, and then the fix doesn't hold. Worth it for any failure that comes and goes, survived a fix, or has no obvious reason, however sure the first guess feels."
 ---
 
 # Diagnosing Bugs

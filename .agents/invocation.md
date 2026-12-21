@@ -3,7 +3,17 @@
 Every `SKILL.md` in this repo is a skill. The one axis that splits them is **invocation** — who can reach it:
 
 - **User-invoked** — reachable **only by the human typing its name**. Set `disable-model-invocation: true` in the frontmatter (Claude Code) and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The `description` is **human-facing**: a one-line summary read by a person browsing slash-commands. Strip trigger lists ("Use when the user says…").
-- **Model-invoked** — reachable by **model or user**. The default: omit `disable-model-invocation` and the `policy` block from `agents/openai.yaml`. The `description` is **model-facing** and keeps rich trigger phrasing ("Use when the user wants…, mentions…, asks for…") so auto-invocation fires. The test for whether a skill should stay model-invoked: _could the model usefully reach for this autonomously?_ (Reuse is the reason to extract a skill, not the test.)
+- **Model-invoked** — reachable by **model or user**. The default: omit `disable-model-invocation` and the `policy` block from `agents/openai.yaml`. The `description` is **model-facing** (see "What gets a skill noticed").
+
+Skills are mainly for the agent to reach for, so model-invoked is the normal case and a user-invoked skill needs a reason of its own. Today there are three. `autopilot` and `yolopilot` hand over authority, which only the human can give; `setup` changes how a whole repo is configured. `wait-what` and `advise` answer something only the human knows: that a message didn't land, or that they'd like a map. `grill-me` and `grill-with-docs` are short names the human types for work an agent already reaches through `/grilling` and `/domain-modeling`.
+
+## What gets a skill noticed
+
+An agent rarely misses a skill because it can't tell what the skill is for. It misses it because its own way already sounds right, so it never looks. In trials on 2026-12-21, moments a skill was made for went by unnoticed even with every other skill removed. Two things changed that, and they do different jobs.
+
+`hooks/skills-in-mind.py` gives every new chat the reason to look. The description then has to win the moment, and it does that by saying what goes wrong without the skill. "Use when the user asks to debug" waits for a request that never comes in those words; "a cause that sounds right from reading the code is often the wrong one" speaks to the agent that is about to trust one. A list of trigger phrases also covers only the phrasings somebody thought of.
+
+`scripts/skill_trials.py` plays such moments to fresh chats, and ordinary small jobs too, because a skill that turns up where it isn't needed costs as much trust as one that never does. Run it when a description or the hook's words change.
 
 Each harness excludes a user-invoked skill from the model's reach in its own way, so nothing but the human can fire it — no other skill can. A user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.
 

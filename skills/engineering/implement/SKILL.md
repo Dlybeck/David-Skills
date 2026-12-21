@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Build understood, authorized work from a conversation, goal, spec, or tickets, including local build and test setup. Use when behavior is ready to implement; not for advice, diagnosis-only, or unresolved product intent."
+description: "Carry agreed work all the way to done: what stays the owner's, how much checking a change deserves, and how it gets delivered in this repo. For building something whose behaviour is settled, from a conversation, spec or ticket; not for advice, diagnosis alone, or open product questions, and a one-line edit doesn't need it."
 ---
 
 Implement the understood work authorized by the user in the conversation, current goal contract,

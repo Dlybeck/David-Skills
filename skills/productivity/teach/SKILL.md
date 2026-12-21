@@ -1,7 +1,6 @@
 ---
 name: teach
-description: Teach the user a new skill or concept, within this workspace.
-disable-model-invocation: true
+description: "Teach the user something over several sittings, keeping their goal, lessons and progress in files so each sitting builds on the last. For learning a subject properly, not for explaining one answer."
 argument-hint: "What would you like to learn about?"
 ---
 

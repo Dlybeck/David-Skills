@@ -1,6 +1,6 @@
 ---
 name: resolving-merge-conflicts
-description: "Use when you need to resolve an in-progress git merge/rebase conflict."
+description: "Resolve a merge, rebase or cherry-pick that stopped on conflicts, by finding out what each side meant. Picking lines that merely fit together can quietly drop one side's work."
 ---
 
 1. **See the current state** of the merge/rebase. Check git history, and the conflicting files.

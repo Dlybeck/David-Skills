@@ -34,7 +34,7 @@ can't be made again) stays yours; explicit task restrictions override defaults.
 
 Postflight stays lightweight: initial assumptions, actions, evidence, changed understanding,
 uncertainty, and what to inspect. The agent offers to explain a finding immediately. If you want to
-retain the material across lessons, it offers the user-invoked `/teach` skill in a separate teaching
+retain the material across lessons, it offers the `/teach` skill in a separate teaching
 workspace.
 
 A retrospective spec is exceptional rather than automatic. It pays only when the run exposes a

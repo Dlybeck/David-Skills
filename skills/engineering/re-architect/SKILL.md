@@ -1,7 +1,6 @@
 ---
 name: re-architect
-description: Scan a codebase for deepening opportunities, present a visual review, then grill through whichever one you pick.
-disable-model-invocation: true
+description: "Find where a codebase fights every change, show the options, then talk one through with the user. For trouble spread across the code, where fixing the nearest file would miss why changes keep breaking other things."
 ---
 
 # Re-architect

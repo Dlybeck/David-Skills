@@ -1,6 +1,6 @@
 ---
 name: independent-pr-review
-description: Independently review an exact PR or committed branch snapshot for actionable defects using a fresh reviewer. Use after authorized implementation or when ordinary PR bug review is requested; Standards/Spec checks remain the separate code-review skill. Review never grants posting, fixing, or merge authority.
+description: "Have a fresh reviewer look for real defects in a finished branch or PR. Whoever built a change reads what they meant, not what is there, so their own second look misses the same things. For a change that could really hurt something if it's wrong, before it lands, and for ordinary PR reviews."
 ---
 
 # Independent PR Review

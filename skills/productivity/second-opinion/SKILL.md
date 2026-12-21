@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Get a second opinion from another AI (Gemini), which reads this project for itself. Use when the user says "ask Gemini" or "get another opinion", or on your own where the work is thinking more than doing and a different mind could change what happens next - an open question, a direction about to be built on, something you're stuck on or too deep inside.
+description: "Think with another AI (Gemini) that reads this project for itself. Nobody sees their own blind spots, and a direction is cheap to change before things are built on it and expensive after. So a second mind belongs at the start of something big, on a question with no clear answer, and wherever the work is stuck, without waiting to be asked; also when the user wants Gemini or another opinion."
 ---
 
 # Second opinion

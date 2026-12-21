@@ -1,6 +1,6 @@
 ---
 name: status-report
-description: Explain verified project progress in chat, with useful visuals connecting current work, milestones, and long-term goals. Use for progress overviews, milestone or final review reports, and requested status documents or webpages. Keep simple one-line status checks lightweight.
+description: "Explain where a project really stands, checked against the work itself, with visuals linking current work, milestones and the long-term goal. For catching the user up, progress overviews and milestone reports; a quick one-line status stays one line."
 ---
 
 # Status Report

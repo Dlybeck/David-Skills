@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Synthesize settled requirements into a proportionate spec. Use when the user requests a spec or authorized work needs a durable requirements reference; not a prerequisite for every implementation.
+description: "Write settled decisions down as a spec that outlives this chat. What was agreed in conversation is lost with it, and whoever builds it later wasn't there. For a design of some size that has been talked through; a small change is its own spec."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user — just synthesize what you already know.

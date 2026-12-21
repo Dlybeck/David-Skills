@@ -56,6 +56,6 @@ Close with a quick learning digest:
 - The branch, validation, and review result the user should inspect.
 
 Offer to explain any finding immediately. For durable, multi-session learning, offer `/teach` as an
-optional user-invoked next step in a dedicated teaching workspace. Recommend a retrospective spec
+optional next step in a dedicated teaching workspace. Recommend a retrospective spec
 only when the run exposed a lasting product decision, unresolved requirement, or coordination need;
 routine completed work does not need one.

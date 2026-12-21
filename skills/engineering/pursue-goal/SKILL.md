@@ -1,6 +1,6 @@
 ---
 name: pursue-goal
-description: Drive an explicitly authorized, long-horizon objective through adaptive research, discovery, delivery, or optimization loops until a verifiable stopping condition is reached. Use when an autopilot-style handoff or an active durable goal needs autonomous planning, evidence gathering, implementation, validation, and replanning across many steps; do not use for ordinary bounded tasks.
+description: "Keep working toward a goal for hours without the user, choosing the next step from the evidence until it's proven or stops moving. Long unattended work otherwise ends early, at the first obstacle or tidy stopping point. For an objective handed over to run on its own, or an active long-running goal; not for a bounded task."
 ---
 
 # Pursue Goal
@@ -179,5 +179,5 @@ Before delivery, run the validation required by the changes and contract while w
 agreed work period. At deadline expiry, use existing evidence and disclose unfinished checks;
 do not start a fresh suite. Leave a concise receipt containing outcome, evidence, validation,
 delivery location, assumptions, residual risks, and the exact stopping boundary.
-Offer an explanation or the optional user-invoked `/teach` path when there is useful learning.
+Offer an explanation or the optional `/teach` path when there is useful learning.
 Recommend a next stage if warranted; activate it only on user direction, not to fill available time.
