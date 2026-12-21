@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes — Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to "review since X".
+description: "Check a change against the repo's written standards and against what was asked for, as two separate reviews. Working code can still be the wrong thing, or ignore how this project does things. For a branch, PR or work in progress that has a spec or standards to hold it to; hunting for bugs is independent-pr-review."
 ---
 
 Two-axis review of changes since a pinned baseline, including in-scope work in progress:

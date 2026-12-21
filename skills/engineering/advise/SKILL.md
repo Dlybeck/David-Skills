@@ -13,8 +13,9 @@ For everyday use, orient around understanding (`/grill-me` or `/grill-with-docs`
 handoff (`/autopilot` or `/yolopilot`), checking founding principles (`/philosophy-review`),
 checking progress (`/status-report`), clarification (`/wait-what`), and learning (`/teach`).
 Specialist skills remain available on their own terms.
-`/to-spec`, `/to-tickets`, `/implement`, and `/handoff` are model- or user-reachable;
-automatic selection never supplies missing authority for their effects.
+Agents reach for most of these by themselves; only `/autopilot`, `/yolopilot`, `/setup`,
+`/advise`, `/wait-what`, `/grill-me` and `/grill-with-docs` wait for the human to type them.
+An agent choosing a skill never supplies missing authority for its effects.
 
 A **flow** is one possible composition of skills, not a required sequence. Start from the user's
 current situation and settled context. Recommend only the next useful practice; skip, revisit,
@@ -116,7 +117,7 @@ A starting situation that generates work, then merges onto the main flow.
 
 Not feature work — upkeep.
 
-- **`/re-architect`** — run whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/re-architect`** — for when changes keep breaking other things, or for upkeep you choose to do, to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
 
 ## Vocabulary underneath
 

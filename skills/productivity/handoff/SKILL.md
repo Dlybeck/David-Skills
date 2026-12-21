@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Export portable context for a real transfer to another session, directory, harness, or collaborator. Use when a transfer is requested or already authorized; not for routine progress notes or ending an active goal.
+description: "Pack up this chat's context so another chat, tool, machine or person can carry on without it. For a real move of the work, not for progress notes."
 argument-hint: "What will the next session be used for?"
 ---
 

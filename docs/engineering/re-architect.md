@@ -8,7 +8,7 @@ Two filters keep the review from becoming generic cleanup advice. The **deletion
 
 ## When to reach for it
 
-You invoke this by typing `/re-architect` — the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) will not reach for it on its own.
+Type `/re-architect`, or the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reaches for it when changes keep breaking things across a codebase.
 
 It sits outside the build loop — it is not a step in the main loop but something you run periodically to queue up more work to improve the codebase. The four situations it gets used in:
 

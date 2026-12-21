@@ -1,7 +1,6 @@
 ---
 name: triage
-description: Move issues and external PRs through a state machine of triage roles — categorise, verify, grill if needed, and write agent-ready briefs.
-disable-model-invocation: true
+description: "Go through issues or outside pull requests nobody has looked at: check each one is real, sort it, and write it up so an agent can pick it up cold."
 ---
 
 # Triage
@@ -48,7 +47,9 @@ State transitions: an unlabeled issue normally goes to `needs-triage` first; fro
 
 ## Invocation
 
-The maintainer invokes `/triage` and describes what they want in natural language. Interpret the request and act. Examples:
+The maintainer describes what they want in natural language. Interpret the request and act. If you
+came here on your own, sort and check the issues, show what you'd change, and leave the tracker as
+it is until they agree: labels, comments and closures are seen by other people. Examples:
 
 - "Show me anything that needs my attention"
 - "Let's look at #42" (issue or PR)

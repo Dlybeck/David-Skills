@@ -1,6 +1,6 @@
 ---
 name: wizard
-description: Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.
+description: "Write a script that walks the user through setup only they can do: accounts, keys and CI secrets, unfamiliar dashboards, a one-off migration. A written list of steps leaves them hunting for buttons and copying secrets by hand. Not for steps an agent can do itself."
 ---
 
 # Wizard

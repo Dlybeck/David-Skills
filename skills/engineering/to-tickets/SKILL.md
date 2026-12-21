@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Decompose understood work into verifiable tracer-bullet tickets with blocking edges. Use when requested or when authorized work benefits from coordination or restartable slices; a formal spec is optional.
+description: "Cut agreed work into small tickets, in order, each finished and checkable on its own, so different chats can pick them up without holding the whole thing. For work too big for one sitting."
 ---
 
 # To Tickets
