@@ -14,7 +14,8 @@ dependency discovered mid-task is setup work, not a reason to stop for another a
 setup fails, try another project-compatible route and keep independent work moving.
 
 A direction is cheapest to change just before it's built. When the work ahead would be expensive
-to undo, or a lot will rest on it, bring in another mind first with `/second-opinion`: the user
+to undo, or a lot will rest on it, bring in another mind first with `/second-opinion`,
+as long as this project may be read by an outside service: the user
 agreeing settles what they want, not whether anyone has seen what's wrong with it.
 
 ## What needs the owner

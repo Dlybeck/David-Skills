@@ -313,6 +313,8 @@ def run(trial: dict, args: argparse.Namespace, rep: int) -> dict:
                         body = json.dumps(block["input"])
                         found = block["input"].get("skill", "") if block["name"] == "Skill" else ""
                         read = re.search(r"skills/[a-z-]+/([a-z-]+)/SKILL\.md", body)
+                        if found in names and found != "code-review":  # Claude Code has its own of that name
+                            found = PLUGIN + found
                         found = found or (PLUGIN + read.group(1) if read else "")
                         if found:
                             result["loaded"].append({"skill": found, "turn": result["turn"], "after": result["tools"] - 1})
@@ -339,6 +341,9 @@ def run(trial: dict, args: argparse.Namespace, rep: int) -> dict:
             pass
         proc.wait()
         shutil.rmtree(home, ignore_errors=True)
+        # Notes the chat saved about its throwaway project; the folder name is unique to this trial.
+        saved = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(folder))
+        shutil.rmtree(saved, ignore_errors=True)
     if not trial["want"]:
         result["hit"] = not any(s["skill"].startswith(PLUGIN) for s in result["loaded"])
     return result
