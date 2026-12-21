@@ -36,6 +36,6 @@ the preference clear; a pattern of brief replies also prompts the agent to simpl
 
 ## Where it fits
 
-This is a cross-cutting conversation practice beneath [grilling](./grilling.md) and other skills
+This is a cross-cutting conversation practice beneath [grill-me](./grill-me.md) and other skills
 that need your input. [Advise](../engineering/advise.md) routes the work itself; attention mode
 only changes how you collaborate on that work.

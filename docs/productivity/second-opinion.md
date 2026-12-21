@@ -14,7 +14,7 @@ Say "ask Gemini" or "get another opinion", type `/second-opinion`, or the agent 
 its own where the work is thinking more than doing: a question still open, a direction about to be
 built on, a problem it is stuck on or too deep inside. Carrying out something already decided does
 not call for it. For a defect review of a finished change, use
-[independent-pr-review](../engineering/independent-pr-review.md).
+[code-review](../engineering/code-review.md).
 
 ## Prerequisites
 
@@ -67,5 +67,5 @@ a safety test that did not pass. None of these means it looked and found nothing
 
 ## Where it fits
 
-A reach-for-it-anytime standalone. [grilling](./grilling.md) draws out your own view, and this adds
+A reach-for-it-anytime standalone. [grill-me](./grill-me.md) draws out your own view, and this adds
 a mind that is neither yours nor the agent's. [advise](../engineering/advise.md) maps the rest.

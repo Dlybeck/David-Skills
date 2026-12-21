@@ -70,7 +70,7 @@ def check_owner_and_judgement(errors: list[str]) -> None:
 def check_promotion_pr(errors: list[str]) -> None:
     """Only the owner merges the dev -> main promotion PR (ADR 0013)."""
     require_text(
-        "skills/engineering/independent-pr-review/references/promotion-pr.md",
+        "skills/engineering/code-review/references/promotion-pr.md",
         ("only the owner merges, approves, or closes it",
          "when the owner asks for a release",
          "report it and open nothing",
@@ -81,7 +81,7 @@ def check_promotion_pr(errors: list[str]) -> None:
         errors,
     )
     require_text(
-        "skills/engineering/independent-pr-review/references/developer-loop.md",
+        "skills/engineering/code-review/references/developer-loop.md",
         ("see [promotion PR](promotion-pr.md)",),
         errors,
     )
@@ -146,7 +146,7 @@ def main() -> int:
     # This validates fixture/source contracts, not execution of a model. A fresh Spec
     # review evaluates these inputs against the final instructions before delivery.
     require_text(
-        "skills/engineering/independent-pr-review/references/developer-loop.md",
+        "skills/engineering/code-review/references/developer-loop.md",
         ("Agent-owned target", "Human-owned promotion", "Missing or ambiguous policy",
          "Explicit task restrictions", "installed skill catalog", "immutable commit"),
         errors,

@@ -14,7 +14,7 @@ handoff (`/autopilot` or `/yolopilot`), checking founding principles (`/philosop
 checking progress (`/status-report`), clarification (`/wait-what`), and learning (`/teach`).
 Specialist skills remain available on their own terms.
 Agents reach for most of these by themselves; only `/autopilot`, `/yolopilot`, `/setup`,
-`/advise`, `/wait-what`, `/grill-me` and `/grill-with-docs` wait for the human to type them.
+`/advise`, `/wait-what` and `/grill-with-docs` wait for the human to type them.
 An agent choosing a skill never supplies missing authority for its effects.
 
 A **flow** is one possible composition of skills, not a required sequence. Start from the user's
@@ -35,7 +35,7 @@ implementation, research, review, or any standalone skill.
 
 1. **`/grill-with-docs`** — sharpen an unresolved idea when domain decisions should be retained
    in `CONTEXT.md` and ADRs. Use `/grill-me` for a stateless discussion, including in a repo when
-   no documentation is wanted. Both use `/grilling`; settled work need not repeat either interview.
+   no documentation is wanted. It is the same interview; settled work need not repeat either interview.
 2. **Branch — can you settle every question in conversation?** If a question needs a runnable answer (state, business logic, a UI you have to see), detour through a prototype, bridged by **`/handoff`** in both directions (a prototype lives in its own directory, which is exactly what `/handoff` is for — see Phase boundaries):
    - **`/handoff`** out, then open a fresh session against that file,
    - **`/prototype`** to answer the question with throwaway code,
@@ -55,10 +55,10 @@ implementation, research, review, or any standalone skill.
    preparation. Missing local prerequisites do not route through `/setup` or require renewed approval.
    Commits and ticket resolution require authority; without it, leave a tested local diff.
    It checks by judgement: test what the change could break, and bring in one fresh
-   **`/independent-pr-review`** only when the change could really hurt something. Where policy
+   **`/code-review`** only when the change could really hurt something. Where policy
    promotes `dev` to a human-owned `main` through a pull request, agents open or update it when
    the owner asks and fix the owner's comments on it; the owner merges.
-   **`/tdd`**, **`/code-review`**, and **`/independent-pr-review`** also work standalone. A conversation or current goal contract,
+   **`/tdd`** and **`/code-review`** also work standalone. A conversation or current goal contract,
    including user corrections, can supply the requirements without a formal spec.
 
 
@@ -74,7 +74,7 @@ decisions. Do not infer a universal safe context size from another model's token
 
 ## Running autonomously
 
-**`/autopilot`** — long-horizon work whose authority is earned through a pre-departure `/grilling` session. It locks a goal contract, then `/pursue-goal` selects research, discovery, delivery, and optimization loops until the evidence proves the goal, new human authority is required, or the evidence plateaus. It records applicable standing integration grants in the locked contract and follows repository branch ownership after every delivery gate passes.
+**`/autopilot`** — long-horizon work whose authority is earned through a pre-departure `/grill-me` session. It locks a goal contract, then `/pursue-goal` selects research, discovery, delivery, and optimization loops until the evidence proves the goal, new human authority is required, or the evidence plateaus. It records applicable standing integration grants in the locked contract and follows repository branch ownership after every delivery gate passes.
 
 **`/yolopilot`** — the same long-horizon engine entered without grilling. It states a provisional interpretation and starts immediately, learning and refining inside that interpretation. Its default delivery is a review branch; existing repository policy and applicable integration grants can authorize agent-owned integration after every gate passes. Human-owned promotions still require their approval. Its postflight gives a short account of assumptions, actions, evidence, and lessons, then offers an immediate explanation or the optional `/teach` path for durable learning.
 
@@ -107,11 +107,12 @@ A starting situation that generates work, then merges onto the main flow.
 
 ## Choosing a review
 
-- **`/code-review`** checks Standards and Spec independently, including in-scope uncommitted work.
-- **`/independent-pr-review`** hunts actionable defects at an exact committed head/full base diff,
-  with no implementation conversation or prior reviewer conclusions. Use it when a change could
-  really hurt something, not on every change; after fixes, check the fixes rather than reviewing
-  again in full. Clean passes stay private.
+- **`/code-review`** has a fresh reviewer, with no implementation conversation or prior reviewer
+  conclusions, read a branch, PR or in-scope uncommitted work for defects, for whether it is what
+  was asked, and against the repo's standards. Use it when a change could really hurt something,
+  not on every change; after fixes, check the fixes rather than reviewing again in full. Clean
+  passes stay private. Claude Code has its own command of the same name, so in Claude Code type
+  `/david-skills:code-review` for this one.
 
 ## Codebase health
 
@@ -146,8 +147,9 @@ Off the main flow entirely.
 - **`/status-report`** — a model- or user-invoked progress snapshot connecting current evidence to milestones and long-term project outcomes. Use for a project overview or a substantial pilot review update: the report and useful visuals appear in chat by default; saved documents and webpages are opt-in. It reports existing state without changing plans or starting monitoring.
 - **`/philosophy-review`** — start a project's `PHILOSOPHY.md` from the owner's story (never by asking for a philosophy), harden it as his choices show more, or check a direction against it. It is not a required stage or a general quality audit; a check's verdict stays in chat unless a saved artifact is requested.
 - **`/grill-me`** — a **stateless** interview: no local files or `CONTEXT.md`. Use it to sharpen
-  a plan, design, or piece of writing whenever you want discussion without documentation.
-- **`/grilling`** — the interview primitive itself: rounds, the frontier, facts are the agent's job and decisions are yours. `/grill-me` and `/grill-with-docs` are the two named ways in, and `/triage`, `/wayfinder` and `/re-architect` all run it internally. Reach for it directly only when you want the interview with no wrapper around it.
+  a plan, design, or piece of writing whenever you want discussion without documentation. It works
+  in rounds; facts are the agent's job and decisions are yours. `/grill-with-docs`, `/triage`,
+  `/wayfinder` and `/re-architect` all run this same interview.
 - **`/resolving-merge-conflicts`** — work an in-progress merge or rebase conflict hunk by hunk, resolving by **intent** traced to each side's primary source rather than by picking lines, then finish the operation. It never runs `--abort`. Standalone and off every flow: reach for it when you are already mid-conflict.
 - **`/prototype`** — a throwaway program answering one design question. Keep its verdict and
   evidence as a **primary source**. It needs no issue or planning pipeline; production integration

@@ -65,14 +65,13 @@ nothing new.
 A fresh eye catches what the builder can't see, which is the one reason to review. So before
 delivering, ask what this change could break and test that, now. A small change may need only its
 tests run. A change that could really hurt something, such as shared code, data, security, or a
-release, earns one fresh reviewer through `/independent-pr-review`. After fixing what it found,
+release, earns one fresh reviewer through `/code-review`. After fixing what it found,
 check the fixes; review again only if the fixes changed what was reviewed. Depth is not a
-substitute for judgement, and every extra round costs time and money. `/code-review` checks
-against the repo's standards and the request when the owner asks for it.
+substitute for judgement, and every extra round costs time and money.
 
 Commit only when the request or active contract authorizes it, on the authorized branch.
 Otherwise leave a reviewable local diff. Deliver as the repository's policy says;
-`/independent-pr-review` describes the usual routes.
+`/code-review` describes the usual routes.
 
 If a ticket supplied the work, its acceptance conditions pass, and tracker updates are authorized,
 mark it resolved per the project's issue-tracker convention. Otherwise report the result without

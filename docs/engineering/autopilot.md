@@ -34,13 +34,13 @@ Autopilot records repository policy and applicable standing grants in the confir
 | Boundary | Delivery |
 | --- | --- |
 | Agent-owned target with an applicable grant | Integrate after the checks the change earns and CI, without asking again for the same permission |
-| Human-owned promotion | Prepare the proposal for your approval; a `dev` -> `main` [promotion PR](./independent-pr-review.md#the-promotion-pr) opens when you ask for a release |
+| Human-owned promotion | Prepare the proposal for your approval; a `dev` -> `main` [promotion PR](./code-review.md#the-promotion-pr) opens when you ask for a release |
 | Missing integration policy, authority or gate | Preserve a review branch within existing push authority, or a local result when push is unauthorized |
 
 ## Checking before delivery
 
 The run checks its work the way [implement](./implement.md) says: it tests what the change could
-break, and brings in one fresh [independent-pr-review](./independent-pr-review.md) only when the
+break, and brings in one fresh [code-review](./code-review.md) only when the
 change could really hurt something. A clean check adds no integration authority.
 
 ## Common questions

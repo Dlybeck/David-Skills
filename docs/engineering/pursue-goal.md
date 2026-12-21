@@ -60,7 +60,7 @@ answer while unrelated authorized work continues.
 ## Checking before delivery
 
 When a goal changes source, the run checks it the way [implement](./implement.md) says: test what
-could break, and bring in one fresh [independent-pr-review](./independent-pr-review.md) only when
+could break, and bring in one fresh [code-review](./code-review.md) only when
 the change could really hurt something. Repository branch ownership and applicable standing grants
 determine delivery. Research-only reports need no PR.
 
