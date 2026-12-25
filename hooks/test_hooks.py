@@ -1397,6 +1397,28 @@ check("that note runs when a chat starts", any(
     for group in json.loads((HOOKS_DIR / "hooks.json").read_text())["hooks"]["SessionStart"]
     for hook in group["hooks"]))
 
+# ------------------------------------------------------------ pilot-mention.py
+# Named mid-sentence, a human-only pilot doesn't load by itself.
+def mention(prompt):
+    ran = run_hook_process("pilot-mention.py", json.dumps({"prompt": prompt}))
+    assert ran.returncode == 0 and not ran.stderr, ran.stderr
+    return json.loads(ran.stdout)["hookSpecificOutput"]["additionalContext"] if ran.stdout else ""
+
+
+for prompt, heading in (
+    ("Lets sync quick and I'd love to /david-skills:autopilot and work all night", "# Autopilot"),
+    ("yes /autopilot.", "# Autopilot"),
+    ("go for it\n/david-skills:yolopilot ", "# Yolopilot"),
+):
+    check(f"pilot-mention hands over {heading!r}: {prompt!r}", heading in mention(prompt))
+for prompt in ("/david-skills:autopilot fix it", "read skills/engineering/autopilot/SKILL.md",
+               "what does autopilot do", "see docs/autopilot.md"):
+    check(f"pilot-mention stays quiet: {prompt!r}", mention(prompt) == "")
+check("pilot-mention runs when a message is sent", any(
+    "pilot-mention.py" in hook["command"]
+    for group in json.loads((HOOKS_DIR / "hooks.json").read_text())["hooks"]["UserPromptSubmit"]
+    for hook in group["hooks"]))
+
 print()
 if _failed:
     print(f"{len(_failed)}/{_total} check(s) failed:")
