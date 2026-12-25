@@ -14,14 +14,16 @@ level, not a fixed software pipeline.
 
 Inspect the live workspace first: repository instructions, current branch and worktrees, dirty
 state, relevant artifacts, available tools, and the validation surface. Then run `/grill-me`.
-That conversation is the point of Autopilot: the owner chose it over Yolopilot to shape the work
-before stepping away. So open with questions, not a finished agreement, and raise every open
-choice, small or reversible ones too, each with a recommendation; look up what is already answered.
 
-`/grill-me` uses `/attention-modes`: an On the side opening asks for the most consequential missing
-intent or boundary first. A short handoff still needs a complete, confirmed contract before this
-wrapper starts a durable goal; keep useful independent work moving while a contract question
-is open.
+That conversation is why the owner chose Autopilot over Yolopilot: it is the last point where they
+can decide anything before hours of work get decided without them. A goodbye in the same message
+("heading out", "on my phone", "I won't be back for hours") is why the questions matter now, not a
+reason to ask fewer. So the first reply is a real round of them, covering every open choice, small
+or reversible ones too, each with a recommendation; look up what is already answered.
+
+Until the owner has seen the whole contract and said go, the run waits: nothing gets built and no
+helper or durable goal starts. Letting you pick answers a question; it is not that go. Guessing and
+carrying on is what Yolopilot is for.
 
 Lock one self-contained **goal contract**:
 

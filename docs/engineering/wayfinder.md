@@ -43,7 +43,7 @@ The **frontier** is the open, unblocked, unclaimed tickets — the edge of the k
 
 Every ticket carries a `wayfinder:<type>` label, and is either **[HITL](https://www.aihero.dev/ai-coding-dictionary/human-in-the-loop)** — worked with a human who speaks for themselves — or **[AFK](https://www.aihero.dev/ai-coding-dictionary/afk)**, driven by the agent alone. A HITL ticket only resolves through the live exchange; an agent that answers its own [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) questions has broken it.
 
-[Attention modes](../productivity/attention-modes.md) makes that live exchange manageable when you are On the side: the opening question is broad and useful, then later questions narrow. Short answers can settle a choice, but "just go" does not let the agent supply your missing decision or close an unresolved HITL ticket.
+A HITL grilling keeps its full rounds even when you answer from your phone. Short answers can settle a choice, but "just go" does not let the agent supply your missing decision or close an unresolved HITL ticket.
 
 | Type | Mode | Reach for it when | Resolved by |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ The frontier is built to show you what is takeable, and blocking edges are there
 No — any issue tracker works. GitHub is the best-supported path because its native sub-issues and blocking relationships are what make the frontier visible without opening the map; GitLab, Linear, Jira and local markdown all get used. Two honest caveats. A tracker with no native blocking means the dependency graph is inferred from text and needs manual correction. And local markdown puts the artifacts in your repo, which is not recommended: storing this material in the repo tends to lead to accidental persistence. Open-source maintainers hit the opposite problem — public trackers filling with agent-generated planning tickets — and tend to choose local markdown anyway.
 
 **The grilling is exhausting. Every question is three paragraphs long.**
-The verbosity can cause decision exhaustion and hide why a question matters. Say "on the side" to get short, broad-first questions that become finer as you answer, or say "focused" when you can give the map your full attention. The decision itself still takes thought, and the agent must keep the ticket open until your choice is settled.
+The verbosity can cause decision exhaustion and hide why a question matters. Ask for shorter questions, or for one at a time. The decision itself still takes thought, and the agent must keep the ticket open until your choice is settled.
 
 **A decision I already closed turned out to be wrong. Do I edit the old ticket or make a new one?**
 There is no official guidance, and the agent's instinct is unhelpful: it tends to design around the bad decision rather than challenge it, so you have to steer manually. What does work is telling wayfinder plainly what changed — it updates the map, revises the affected tickets, and comments on already-closed ones. Scope changes mid-map are recoverable. A map you *designed* to change is a scoping smell.

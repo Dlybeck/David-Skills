@@ -14,10 +14,13 @@ short answer is a cue to make the next turn easy to answer; you can always say "
 
 | Your attention | What happens |
 | --- | --- |
-| Focused | A sustained interview can use manageable rounds of independent questions. |
+| Focused | A sustained discussion at normal depth. |
 | On the side | The next prompt is short and starts with the most consequential unknown. Later prompts get finer. |
 
 ## Common questions
+
+**Does being busy shorten a grilling or Autopilot's questions?**
+No. An interview keeps its full rounds; attention only changes how the questions are worded.
 
 **Will "just go" approve everything that is still open?**
 No. It can accept the specific proposal immediately before it. The agent can keep doing work

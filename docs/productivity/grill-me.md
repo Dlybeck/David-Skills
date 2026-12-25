@@ -1,6 +1,6 @@
 ## What it does
 
-`grill-me` takes a **loose idea** or a decision you want to revisit and helps you understand it. You do not need a worked-out plan to start. The [session](https://www.aihero.dev/ai-coding-dictionary/session) chooses the highest-impact ready questions from the **frontier** while reusing settled context. [Attention modes](./attention-modes.md) makes that a manageable round when you are Focused or a short, broad-first exchange when you are On the side.
+`grill-me` takes a **loose idea** or a decision you want to revisit and helps you understand it. You do not need a worked-out plan to start. The [session](https://www.aihero.dev/ai-coding-dictionary/session) chooses the highest-impact ready questions from the **frontier** while reusing settled context. It asks them a round at a time, and being on your phone or heading out shortens the wording, not the interview.
 
 It is **[stateless](https://www.aihero.dev/ai-coding-dictionary/stateless)**. It writes no files and leaves no workspace behind. The only thing it leaves is a sharper version of the idea, in your own head.
 
@@ -22,11 +22,11 @@ Make the boundary explicit: discussion only until you authorize implementation. 
 
 Three ideas carry the whole skill.
 
-The **design tree** is the model of the scoped decision and its dependencies. The **frontier** contains questions ready to ask. A **round** is a manageable selection from it, not a requirement to ask every available question at once.
+The **design tree** is the model of the scoped decision and its dependencies. The **frontier** contains questions ready to ask. A **round** is that whole frontier asked together; a very large one is spread over more rounds.
 
-For a specific choice, questions are numbered and titled behind a `❓`, with the agent's recommended answer on a separate `➡️` line. That lets you answer by number or accept a recommendation in a few words. An opening question about your intent or hard limits may have no recommendation: guessing your priorities would bias the answer. In an On the side exchange, the prompt stays short enough to answer aloud.
+For a specific choice, questions are numbered and titled behind a `❓`, with the agent's recommended answer on a separate `➡️` line. That lets you answer by number or accept a recommendation in a few words. An opening question about your intent or hard limits may have no recommendation: guessing your priorities would bias the answer. Each prompt stays short enough to answer from a phone.
 
-Facts are the agent's job: cheap [environment](https://www.aihero.dev/ai-coding-dictionary/environment) lookups happen directly. A [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) is reserved for substantial independent investigation within your budget. [Tool fit](./tool-fit.md) can bring an available source or visual into the conversation when it helps you decide. Material choices you have not delegated come back to you. The agent confirms a compact shared understanding before acting on a proposal from the interview; an explicit confirmation already given counts. If you leave first, work already within the task's authority can continue while open human choices remain visible.
+Facts are the agent's job: cheap [environment](https://www.aihero.dev/ai-coding-dictionary/environment) lookups happen directly. A [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) is reserved for substantial independent investigation within your budget. [Tool fit](./tool-fit.md) can bring an available source or visual into the conversation when it helps you decide. Material choices you have not delegated come back to you. The agent confirms a compact shared understanding before acting on a proposal from the interview; an explicit confirmation already given counts. If you leave first, the questions stay open and what depends on them waits.
 
 The honest limit: the frontier is the agent's judgement, not a computed graph. It can put two questions in one round and only afterwards discover that one answer should have changed the other. There is no guard against that beyond telling it, which reopens the affected branch in the next round.
 
@@ -57,7 +57,7 @@ There is no target count. It ends when the material decisions in your agreed sco
 Usually the scope was too large. Ask the agent to break the work into smaller pieces first, then grill each one. Very long sessions also drift into the **[dumb zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**, where the [context window](https://www.aihero.dev/ai-coding-dictionary/context-window) is full enough that the questions get worse.
 
 **Can I go back to one question at a time?**
-Yes. Say "on the side" when you have little attention, or ask for one question at a time while staying Focused. For a standing preference, add this to your global `CLAUDE.md` or `AGENTS.md`:
+Yes. Ask for it. Saying you are busy or on your phone does not do this on its own. For a standing preference, add this to your global `CLAUDE.md` or `AGENTS.md`:
 
 ```
 When grilling, ask one question at a time.
@@ -76,10 +76,10 @@ More than for most skills. Grilling leans on the [model](https://www.aihero.dev/
 This is the most common objection to the round design, and the frontier is the answer to it: a round only ever contains questions that do not depend on each other, so no answer in a round can invalidate another question in that round. Answers still reshape everything downstream — the next round is recomputed, not pre-written. What you lose is smaller than "all questions at once" implies, and larger than nothing: see the frontier's limit above.
 
 **It ran out of questions and started building.**
-A confirmation gate exists for a new proposal from the interview: an empty frontier alone does not authorize acting on it. Weaker and faster [models](https://www.aihero.dev/ai-coding-dictionary/model) still break this — they may collapse the interview into a couple of questions and start building. The agent can continue work the active request already authorized while you are away, but it must leave unsettled human decisions open.
+A confirmation gate exists for a new proposal from the interview: an empty frontier alone does not authorize acting on it. Weaker and faster [models](https://www.aihero.dev/ai-coding-dictionary/model) still break this — they may collapse the interview into a couple of questions and start building. Until you answer, what depends on your answers waits.
 
 **It answered its own questions instead of asking me.**
-That is a bug in the run, not the intended behaviour, and it was the reason facts and decisions were separated in the skill's text. It shows up most when another skill runs `grill-me` inside a resolve-this-ticket frame, where the surrounding task reads as licence to keep moving. On the side is still a live exchange, even if you answer briefly or leave before every detail is settled. A grilling session that nobody answers has produced the agent's opinion rather than yours.
+That is a bug in the run, not the intended behaviour, and it was the reason facts and decisions were separated in the skill's text. It shows up most when another skill runs `grill-me` inside a resolve-this-ticket frame, where the surrounding task reads as licence to keep moving. Brief answers are still a live exchange. A grilling session that nobody answers has produced the agent's opinion rather than yours.
 
 **Can I cap the number of questions?**
 Yes: state your question budget or ask for only the highest-impact unresolved decisions. The default is scope-based, not a fixed count. If a cap leaves material uncertainty, the agent should name it rather than pretend the discussion is complete. You can narrow the scope, defer a choice, or authorize a reversible assumption.
@@ -90,7 +90,7 @@ It was the same interview under a second name, and `grill-me` only pointed at it
 ## It's working if
 
 - You disagree with something. A session with no pushback from you is a session you didn't need.
-- Questions arrive in manageable rounds when Focused, or one short broad-first exchange at a time when On the side; later questions build on what you said earlier.
+- Each round holds every question that is ready, even when you are on your phone; later questions build on what you said earlier.
 - You end up somewhere you didn't expect, because a question surfaced a decision you had been making implicitly.
 - At the end you could defend each choice to someone who wasn't there.
 

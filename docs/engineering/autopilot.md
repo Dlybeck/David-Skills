@@ -13,9 +13,9 @@ selects its loop from the uncertainty it encounters.
 You invoke this by typing `/autopilot` — the agent will not reach for it on its own.
 
 Reach for it when the work may take many steps or sessions and you want the agent to continue
-from evidence after an understanding session. [Attention modes](../productivity/attention-modes.md)
-keeps that session usable when you can answer only briefly: On the side starts with the most
-consequential missing intent or boundary. For a last-second handoff with no interview, use
+from evidence after an understanding session. That session comes as full rounds of questions, even
+when you start it from your phone on the way out, and nothing gets built until you confirm. If you
+do not want to be asked, use
 [yolopilot](./yolopilot.md).
 
 ## The goal contract
@@ -49,9 +49,7 @@ change could really hurt something. A clean check adds no integration authority.
 
 No, but it talks every open choice through with you, reuses existing answers, and leaves
 technical choices you hand over to the agent. Depth follows the ambiguity, not a fixed
-question count. If you leave before the contract is complete, the agent can continue useful work
-within existing authority; Autopilot starts its durable goal only after the compact contract is
-confirmed. A clear "just go" can confirm the concrete contract immediately before it, but cannot
+question count. If you leave before confirming the contract, the run waits for you. A clear "just go" can confirm the concrete contract immediately before it, but cannot
 fill in permissions or product choices that were never stated.
 
 Routine local toolchain and dependency setup belongs to an implementation and test goal unless
@@ -93,7 +91,7 @@ stays yours, and everything else the run decides by its own judgement.
 
 ## It's working if
 
-- You approve one compact contract before the durable goal starts.
+- The first reply is a round of questions, and nothing is built until you have answered and approved the contract.
 - The trace changes loops when evidence changes rather than preserving a ceremonial pipeline.
 - It asks you only about what is yours alone, and makes its best guess on the rest.
 - The receipt proves the stopping condition and points to the exact delivered branch or artifact.

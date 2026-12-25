@@ -1,6 +1,6 @@
 ---
 name: attention-modes
-description: Adapt collaboration to Focused or On the side attention. Use when the user says they are busy, using voice or dictation, can answer only briefly, says "just go," asks for focused work, or a workflow must question a user with limited attention.
+description: Adapt collaboration to Focused or On the side attention. Use when the user says they are busy, using voice or dictation, can answer only briefly, says "just go," asks for focused work, or a question has to reach a user in the middle of other work.
 ---
 
 # Attention Modes
@@ -14,10 +14,12 @@ quietly without adding a mode-selection question. Dictated text may not reveal t
 The mode changes question order, response length, and presentation. It does not change the goal,
 the chosen skill, action authority, or a required human decision.
 
+An interview is not this skill's to shorten. `/grill-me`, and so the opening of Autopilot, keeps
+its full rounds however briefly the user is typing; attention only changes how they are worded.
+
 ## Focused
 
-Use the selected skill's normal depth. For an interview, work through independent material
-questions in manageable rounds, then refine as answers expose dependent choices. Keep the user
+Use the selected skill's normal depth. Keep the user
 oriented to what has been settled and why the next question matters.
 
 ## On the side
