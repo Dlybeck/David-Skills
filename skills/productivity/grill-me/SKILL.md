@@ -9,10 +9,13 @@ into an interview about the whole product. Each material decision branches into 
 on it.
 
 Work the tree in **rounds**. The **frontier** is the material decisions whose prerequisites are
-settled. Run `/attention-modes` to match the question load to the user's attention. In Focused
-mode, ask a manageable batch, highest-impact first. On the side, start with the most useful broad
-unknown and ask narrower questions as answers arrive. Keep remaining questions for later; skip
-those answered by new context. Wait for the user's answer before the next dependent round.
+settled. Each round puts that frontier to the user together, highest-impact first, with a large
+one spread over more rounds; skip what new context has answered. Wait for the user's answer before
+the next dependent round.
+
+A phone, a goodbye or a reply typed in fragments changes how a question is worded, never how many
+get settled. Keep each one short enough to answer by number. Whoever asked to be grilled asked for
+the long talk.
 
 Format a specific choice like so, with a recommendation the user can accept in a short reply:
 
@@ -35,5 +38,5 @@ Use `/tool-fit` when an available source or visual would make a question easier 
 The session is done when no material decision in the agreed scope remains unresolved. State any
 reversible assumptions and deferred choices instead of silently deciding them. Obtain confirmation
 of the compact shared understanding before acting on a proposal from the interview; an explicit
-confirmation already given counts. If the user leaves before then, continue work already within
-the active task's authority and preserve the open human decisions.
+confirmation already given counts. If the user stops answering, the questions stay open and what
+depends on them waits.
