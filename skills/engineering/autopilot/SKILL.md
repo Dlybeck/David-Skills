@@ -12,8 +12,10 @@ level, not a fixed software pipeline.
 
 ## Establish the contract
 
-Inspect the live workspace first: repository instructions, current branch and worktrees, dirty
-state, relevant artifacts, available tools, and the validation surface. Then run `/grill-me`.
+Load `/grill-me` before anything else, even in a long chat that feels already talked through: the
+questions come from its interview, and a list of your own picks ending in "go?" is a plan, not a
+grilling. Then inspect the live workspace so they are about what is there: repository instructions,
+current branch and worktrees, dirty state, relevant artifacts, tools and the validation surface.
 
 That conversation is why the owner chose Autopilot over Yolopilot: it is the last point where they
 can decide anything before hours of work get decided without them. A goodbye in the same message

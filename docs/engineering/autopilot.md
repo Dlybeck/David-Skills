@@ -10,7 +10,8 @@ selects its loop from the uncertainty it encounters.
 
 ## When to reach for it
 
-You invoke this by typing `/autopilot` — the agent will not reach for it on its own.
+You invoke this by typing `/autopilot`, at the start of a message or in the middle of one — the
+agent will not reach for it on its own.
 
 Reach for it when the work may take many steps or sessions and you want the agent to continue
 from evidence after an understanding session. That session comes as full rounds of questions, even
